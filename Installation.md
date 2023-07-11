@@ -150,10 +150,8 @@ R, by default, does not include a Makevars file because it is computer specific.
 To set up your Makevars file, you can start by editing it using R:
 
 ```
-> file.edit("~/.R/Makevars")
+> usethis::edit_r_makevars()
 ```
-
-This file does not yet exist but the `file.edit` function will pop it into existence. You'll see a blank file, an open canvas, for you to tell R how to compile packages.
 
 This file doesn't exist but R knows to create a file for you. This file tells R how to compile packages from C/C++ and Fortran source files. The number of flags and compiling options can make your head spin, so keeping it simple is usually better. Here's a basic setup following {data.table} that works for {EGAnet}:
 
