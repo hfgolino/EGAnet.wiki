@@ -126,45 +126,7 @@ $ export LDFLAGS="-L/usr/local/opt/llvm/lib"
 $ export CPPFLAGS="-I/usr/local/opt/llvm/include"
 ```
 
-### Install OpenMP
-
-OpenMP is an optimization library for parallel processing in C/C++ and Fortran. This library is used in all sorts of package in R and will help you run your code _fast_. Like the many software before it, you can use Homebrew to install it:
-
-```
-$ brew install libomp
-```
-
-Like LLVM, you'll want to add flags for OpenMP:
-
-```
-$ export LDFLAGS="-L/usr/local/opt/libomp/lib"
-$ export CPPFLAGS="-I/usr/local/opt/libomp/include"
-```
-
-After the install, it's time for the final step: Letting R know what to compile with what.
-
-### Editing Makevars
-
-R, by default, does not include a Makevars file because it is computer specific. There are many different configurations and R leaves it up to you to know your configuration. This installation process was doing just that: configuring your system to be to tell R what to use to compile your packages.
-
-To set up your Makevars file, you can start by editing it using R:
-
-```
-> usethis::edit_r_makevars()
-```
-
-This file doesn't exist but R knows to create a file for you. This file tells R how to compile packages from C/C++ and Fortran source files. The number of flags and compiling options can make your head spin, so keeping it simple is usually better. Here's a basic setup following {data.table} that works for {EGAnet}:
-
-```
-# Set up Makevars
-CC = /usr/bin/gcc
-CXX = /usr/bin/g++
-CPPFLAGS += -Xclang -fopenmp
-LDFLAGS += -lomp
-SHLIB_OPENMP_CFLAGS = -fopenmp
-```
-
-Save and close the file once you have this information copied in there. Restart R/RStudio so these changes take effect.
+### Install {EGAnet}
 
 If you've made it this far, then you're ready to try to install {EGAnet} from source. Let's do it:
 
@@ -174,13 +136,13 @@ If you've made it this far, then you're ready to try to install {EGAnet} from so
 
 If {EGAnet} successfully installs, then everything worked correctly. If not, then here are some additional installation guides that made help pinpoint what's missing:
 
+[cpp for Mac](https://thecoatlessprofessor.com/programming/cpp/r-compiler-tools-for-rcpp-on-macos/)
+
 [{data.table} installation guide](https://github.com/Rdatatable/data.table/wiki/Installation)
 
 [OpenMP on Mac](https://mac.r-project.org/openmp/)
 
 [Tools for Mac](https://cran.r-project.org/bin/macosx/tools/)
-
-[cpp for Mac](https://thecoatlessprofessor.com/programming/cpp/r-compiler-tools-for-rcpp-on-macos/)
 
 # Ubuntu
 
