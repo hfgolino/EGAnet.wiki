@@ -134,6 +134,13 @@ OpenMP is an optimization library for parallel processing in C/C++ and Fortran. 
 $ brew install libomp
 ```
 
+Like LLVM, you'll want to add flags for OpenMP:
+
+```
+$ export LDFLAGS="-L/usr/local/opt/libomp/lib"
+$ export CPPFLAGS="-I/usr/local/opt/libomp/include"
+```
+
 After the install, it's time for the final step: Letting R know what to compile with what.
 
 ### Editing Makevars
