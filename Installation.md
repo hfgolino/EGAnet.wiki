@@ -147,15 +147,7 @@ To set up your Makevars file, you can start by editing it using R:
 
 This file does not yet exist but the `file.edit` function will pop it into existence. You'll see a blank file, an open canvas, for you to tell R how to compile packages.
 
-The number of flags and compiling options can make your head spin, so keeping it simple is usually better. Here's some su
-
-f. Set up your Makevars file
-
-This last step is perhaps the trickiest but it's largely copy and paste. To start, open up R and type:
-
-> file.edit("~/.R/Makevars")
-
-This file doesn't exist but R knows to create a file for you. This file tells R how to compile packages from source files such C, C++, and Fortran. Here's a basic setup following {data.table} that works for {EGAnet}:
+This file doesn't exist but R knows to create a file for you. This file tells R how to compile packages from C/C++ and Fortran source files. The number of flags and compiling options can make your head spin, so keeping it simple is usually better. Here's a basic setup following {data.table} that works for {EGAnet}:
 
 ```
 # Set up Makevars
