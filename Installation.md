@@ -164,7 +164,7 @@ LDFLAGS += -lomp
 SHLIB_OPENMP_CFLAGS = -fopenmp
 ```
 
-Save and close the file once you have this information copied in there.
+Save and close the file once you have this information copied in there. Restart R/RStudio so these changes take effect.
 
 If you've made it this far, then you're ready to try to install {EGAnet} from source. Let's do it:
 
