@@ -116,13 +116,14 @@ This installation time is lengthy and will install many dependencies (including 
 It's a good idea to add LLVM to your PATH so that your Mac knows where to find these shiny new tools:
 
 ```
-$ echo 'export PATH="/usr/local/opt/llvm/bin:$PATH"' >> ~/.bash_profile
+$ echo 'export PATH="/usr/local/opt/llvm/bin:$PATH"' >> ~/.profile
 ```
 
-You should source your bash profile after running this code:
+You should also add flags for compilers to find LLVM:
 
 ```
-$ source ~/.bash_profile
+$ export LDFLAGS="-L/usr/local/opt/llvm/lib"
+$ export CPPFLAGS="-I/usr/local/opt/llvm/include"
 ```
 
 ### Install OpenMP
