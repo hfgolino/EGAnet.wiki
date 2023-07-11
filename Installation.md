@@ -1,14 +1,49 @@
-Windows
+Building packages with C/C++ and Fortran code often requires a bit more than your usual R/RStudio installation. Packages with these code require building from source to compile them. Below is a step-by-step guide to walk you through installing additional components needed to maximize your experience with {EGAnet}.
 
-Mac (following this [source](https://techrah.github.io/posts/build-openmp-macos-catalina-complete#tcl-tk-and-texinfo))
+# Windows
 
-With Macs, there are several steps needed to get R up and running. Most of the steps involve the terminal, so go ahead and open it up (search "terminal" to find it).
+R conveniently supplies toolchains called _Rtools_ to allow you to build from source. There are different versions of _Rtools_ that should correspond to your current version of R (type `R.version.string` into your console of R/RStudio to find out what version you have). Here are some quick links to jump you to your _Rtools_ version:
 
-a. Install XCode
+* [4.3.x](https://cran.r-project.org/bin/windows/Rtools/rtools43/rtools.html)
+* [4.2.x](https://cran.r-project.org/bin/windows/Rtools/rtools42/rtools.html)
+* [4.0.x](https://cran.r-project.org/bin/windows/Rtools/rtools40.html)
+* [Earlier versions](https://cran.r-project.org/bin/windows/Rtools/history.html)
 
+It's a good idea to install _Rtools_ **before** installing any packages in R because many packages have code that needs to be build from source. You can re-download packages from source if you need to though. To see if all went well, try installing {EGAnet} from source:
+
+```
+install.packages("EGAnet", type = "source")
+```
+
+If the package successfully installs, then you know you've set _Rtools_ up properly!
+
+# Mac
+
+Macs are a bit more involved than Windows, requiring several more steps. Most of these steps involve the terminal so go ahead and open it up (search "terminal" to find it).
+
+### Install XCode
+
+More than likely, you already have Xcode installed. To check, use the following code in your terminal:
+
+```
+$ xcode-select --version
+```
+
+If you have Xcode, then you should see output that looks like this:
+
+```
+xcode-select version 2373
+```
+
+Your version might differ from the one above but if you can see a version number, then you have Xcode and can skip ahead.
+
+If you don't have Xcode, then you'll need to install it. Installing XCode requires administrator privileges so make sure you are an admin and have your password handy. Type the following code into your terminal
+
+```
 $ sudo xcode-select --install
+```
 
-You'll need administrator privileges so make sure you are an admin and you have your password handy.
+
 
 b. Install Homebrew
 
