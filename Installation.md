@@ -61,7 +61,7 @@ If you have Homebrew installed, then you should see the version pop up:
 Homebrew 4.0.28
 ```
 
-Your version might differ from the one above but if you can see a version number, then you have Homebrew and can skip ahead to gcc.
+Your version might differ from the one above but if you can see a version number, then you have Homebrew and can skip ahead to clang.
 
 If you don't see a version number, then you'll need to install Homebrew. Enter the following code in your terminal:
 
