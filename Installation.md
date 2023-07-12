@@ -161,6 +161,14 @@ LDFLAGS += -lomp
 
 Save and close the Makevars file. Restart R/RStudio.
 
+### Install GSL
+
+You can use Homebrew to install the General Scientific Library (GSL) for C/C++:
+
+```
+$ brew install gsl
+```
+
 ### Install {EGAnet}
 
 If you've made it this far, then you're ready to try to install {EGAnet} from source. Let's do it:
