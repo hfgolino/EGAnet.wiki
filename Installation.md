@@ -83,6 +83,12 @@ $ eval "$(/usr/local/bin/brew shellenv)"
 
 Run these lines of code in your terminal and you should be set. Check your version with the code above to ensure it's been installed.
 
+
+```
+$ export PATH=/usr/local/clang8/bin:$PATH
+```
+
+
 ### Install gcc
 
 gcc is the compiling engine that makes C/C++ and Fortran code go on your computer. As with Xcode and Homebrew, you can check if you already have gcc on your computer:
@@ -116,7 +122,7 @@ This installation time is lengthy and will install many dependencies (including 
 It's a good idea to add LLVM to your PATH so that your Mac knows where to find these shiny new tools:
 
 ```
-$ echo 'export PATH="/usr/local/opt/llvm/bin:$PATH"' >> ~/.profile
+$ echo 'export PATH="/usr/local/opt/llvm/bin:$PATH"' >> ~/.bash_profile
 ```
 
 You should also add flags for compilers to find LLVM:
