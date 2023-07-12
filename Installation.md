@@ -23,22 +23,6 @@ If the package successfully installs, then you know you've set _Rtools_ up prope
 
 Macs are a bit more involved than Windows, requiring several more steps. Most of these steps involve the terminal so go ahead and open it up (search "terminal" to find it).
 
-### Side Note: Finding Files and Directories
-
-Paths to your files and directories will likely differ than the exact paths that are listed here. You can quickly find paths to files and directories in the terminal using:
-
-```
-$ mdfind file_name
-```
-
-replacing `file_name` with a file you'd like to find and using:
-
-```
-$ mdfind kind:folder folder_name
-```
-
-replacing `folder_name` with a folder (directory) you'd like to find.
-
 ### Install XCode
 
 More than likely, you already have Xcode installed. To check, use the following code in your terminal:
@@ -234,7 +218,25 @@ If you've made it this far, then you're ready to try to install {EGAnet} from so
 > install.packages("EGAnet", type = "source")
 ```
 
-If {EGAnet} successfully installs, then everything worked correctly. If not, then here are some additional installation guides that made help pinpoint what's missing:
+If {EGAnet} successfully installs, then everything worked correctly.
+
+#### Finding Files and Directories
+
+Paths to your files and directories will likely differ than the exact paths that are listed here. You can quickly find paths to files and directories in the terminal using:
+
+```
+$ mdfind file_name
+```
+
+replacing `file_name` with a file you'd like to find and using:
+
+```
+$ mdfind kind:folder folder_name
+```
+
+replacing `folder_name` with a folder (directory) you'd like to find.
+
+#### Additional Resources
 
 [cpp for Mac](https://thecoatlessprofessor.com/programming/cpp/r-compiler-tools-for-rcpp-on-macos/)
 
