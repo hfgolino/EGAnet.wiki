@@ -88,7 +88,7 @@ $ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/
 Homebrew is used to install and compile many software making it handy regardless of installing R. Once Homebrew is installed, you can add it to your PATH. There is usually some output that says how to do this step after your Homebrew has installed. It will look something like this:
 
 ```
-$ echo 'eval "$/usr/local/bin/brew shellenv)"' >> /Users/admin/.profile
+$ echo 'eval "$/usr/local/bin/brew shellenv)"' >> ~/.profile
 ```
 
 and
