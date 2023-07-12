@@ -83,41 +83,31 @@ $ eval "$(/usr/local/bin/brew shellenv)"
 
 Run these lines of code in your terminal and you should be set. Check your version with the code above to ensure it's been installed.
 
+### Install clang
+
+You can download clang directly from R: [https://cran.r-project.org/bin/macosx/tools/](https://cran.r-project.org/bin/macosx/tools/)
+
+Pay attention to the version because you'll need to export clang to your PATH:
 
 ```
 $ export PATH=/usr/local/clang8/bin:$PATH
 ```
 
+### Install gfortran
 
-### Install gcc
+Just like clang, you can download gfortran directly from R: [https://cran.r-project.org/bin/macosx/tools/](https://cran.r-project.org/bin/macosx/tools/)
 
-gcc is the compiling engine that makes C/C++ and Fortran code go on your computer. As with Xcode and Homebrew, you can check if you already have gcc on your computer:
-
-```
-$ gcc --version
-```
-
-gcc is unlikely to be on your computer _unless_ you've already installed it before. To install gcc, you can use Homebrew:
-
-```
-$ brew install gcc
-```
-
-The installation might take a while. There are several dependencies that will install prior to the compilation of gcc, so hang tight. After the installation completes, you can check your version to ensure proper installation.
-
-At this point, you've set up your Mac to compile packages with C/C++ and Fortran code and should be able to install {EGAnet}.
-
-However, it's **strongly** recommended you also install LLVM and OpenMP.
+Make sure to download and install the latest version that works with your Mac OS X version.
 
 ### Install LLVM
 
-To install LLVM (and clang), you can use Homebrew:
+To install LLVM, you can use Homebrew:
 
 ```
 $ brew install llvm
 ```
 
-This installation time is lengthy and will install many dependencies (including clang). You can use this time to read ahead as the next steps require some nuance and finesse.
+This installation time is lengthy and will install many dependencies. You can use this time to read ahead as the next steps require some nuance and finesse.
 
 It's a good idea to add LLVM to your PATH so that your Mac knows where to find these shiny new tools:
 
@@ -131,6 +121,45 @@ You should also add flags for compilers to find LLVM:
 $ export LDFLAGS="-L/usr/local/opt/llvm/lib"
 $ export CPPFLAGS="-I/usr/local/opt/llvm/include"
 ```
+
+### Install OpenMP
+
+To install OpenMP, you'll need to head to the OpenMP section of Mac R Project: [https://mac.r-project.org/openmp/](https://mac.r-project.org/openmp/)
+
+You can download the tarball associated with your clang version:
+
+```
+$ clang --version
+```
+
+For example, on the Mac used for this demonstration, the clang version was `clang-1200.x` so the install needed was `LLVM 10.0.0`
+
+Once downloaded, you can unzip the tarball in your Downloads folder. You'll notice a directory system will appear such as `/usr/local/include` and `/usr/local/lib`. Copy these files into _your_ `/usr/local/include` and `usr/local/lib` directories (search '/usr/local' if you don't know where these directories are located).
+
+### Create your Makevars file
+
+The final step is to tell R with what to compile your packages. Your Makevars file tells R just that. You can setup your Makevars using:
+
+```
+> usethis::edit_r_makevars()
+```
+
+This step assumes you've installed {usethis} (if you haven't, then do so now: `install.packages("usethis")`).
+
+With the Makevars file created, copy and paste the text below into the file:
+
+```
+# Source for assignments below: https://stackoverflow.com/questions/43595457/alternate-compiler-for-installing-r-packages-clang-error-unsupported-option
+CC = /usr/local/opt/llvm/bin/clang
+CXX = /usr/local/opt/llvm/bin/clang++
+CXX11 = /usr/local/opt/llvm/bin/clang++
+
+# Source for flags below: https://mac.r-project.org/openmp/
+CPPFLAGS += -Xclang -fopenmp
+LDFLAGS += -lomp
+```
+
+Save and close the Makevars file. Restart R/RStudio.
 
 ### Install {EGAnet}
 
