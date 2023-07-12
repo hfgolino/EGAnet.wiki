@@ -23,6 +23,22 @@ If the package successfully installs, then you know you've set _Rtools_ up prope
 
 Macs are a bit more involved than Windows, requiring several more steps. Most of these steps involve the terminal so go ahead and open it up (search "terminal" to find it).
 
+### Side Note: Finding Files and Directories
+
+Paths to your files and directories will likely differ than the exact paths that are listed here. You can quickly find paths to files and directories in the terminal using:
+
+```
+$ mdfind file_name
+```
+
+replacing `file_name` with a file you'd like to find and using:
+
+```
+$ mdfind kind:folder folder_name
+```
+
+replacing `folder_name` with a folder (directory) you'd like to find.
+
 ### Install XCode
 
 More than likely, you already have Xcode installed. To check, use the following code in your terminal:
@@ -170,6 +186,45 @@ You can use Homebrew to install the General Scientific Library (GSL) for C/C++:
 ```
 $ brew install gsl
 ```
+
+### Install {XML}
+
+{XML} is an R package dependency for many R packages and can be relatively tricky to set up. The reason ends up being that the `xml2` library can be in multiple places across your computer and you need to use the proper configuration to install {XML}.
+
+The `libxml2` from Homebrew worked in this run and hopefully it will work for you. Here's what you need to do:
+
+First, install `libxml2` using Homebrew:
+
+```
+$ brew install libxml2
+```
+
+Second, pay attention to where this library installs. You'll need to use the path to tell R which `xml2` to compile from. At the end of the installation, you should get something like:
+
+```
+==> Summary
+[beer-mug] /usr/local/Cellar/libxml2/2.11.4_1
+==> Running `brew cleanup libxml2`...
+```
+
+You'll want to use this path next...
+
+In R, you can go ahead and install {XML} but you'll want to set up the `configure.vars` to include this path to the `xml2-config` file:
+
+```
+install.packages("XML", configure.vars = "XML_CONFIG=/usr/local/Cellar/libxml2/2.11.4_1/bin/xml2-config")
+```
+
+With some luck, this install should work. If it doesn't, try setting your paths, flags, and configs suggested by Homebrew. For example, something like this:
+
+```
+echo 'export PATH="/usr/local/opt/libxml2/bin:$PATH"' >> ~/.bash_profile
+export LDFLAGS="-L/usr/local/opt/libxml2/lib"
+export CPPFLAGS="-I/usr/local/opt/libxml2/include"
+export PKG_CONFIG_PATH="/usr/local/opt/libxml2/lib/pkgconfig"
+```
+
+With these set, try installing {XML} with the `configure.vars = "XML_CONFIG="` again.
 
 ### Install {EGAnet}
 
