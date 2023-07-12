@@ -153,6 +153,8 @@ With the Makevars file created, copy and paste the text below into the file:
 CC = /usr/local/opt/llvm/bin/clang
 CXX = /usr/local/opt/llvm/bin/clang++
 CXX11 = /usr/local/opt/llvm/bin/clang++
+CXX14 = /usr/local/opt/llvm/bin/clang++ # needed for {rpf}
+CXX17 = /usr/local/opt/llvm/bin/clang++ # needed for {OpenMx}
 
 # Source for flags below: https://mac.r-project.org/openmp/
 CPPFLAGS += -Xclang -fopenmp
