@@ -72,7 +72,7 @@ $ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/
 Homebrew is used to install and compile many software making it handy regardless of installing R. Once Homebrew is installed, you can add it to your PATH. There is usually some output that says how to do this step after your Homebrew has installed. It will look something like this:
 
 ```
-$ echo 'eval "$/usr/local/bin/brew shellenv)"' >> ~/.profile
+$ echo 'eval "$/usr/local/bin/brew shellenv)"' >> ~/.bash_profile
 ```
 
 and
@@ -95,9 +95,11 @@ $ export PATH=/usr/local/clang8/bin:$PATH
 
 ### Install gfortran
 
-Just like clang, you can download gfortran directly from R: [https://cran.r-project.org/bin/macosx/tools/](https://cran.r-project.org/bin/macosx/tools/)
+On the same page as clang, you can download gfortran: [https://cran.r-project.org/bin/macosx/tools/](https://cran.r-project.org/bin/macosx/tools/)
 
 Make sure to download and install the latest version that works with your Mac OS X version.
+
+For R versions +4.3.0, you can download the Fortran 12.2 compiler: [https://mac.r-project.org/tools/gfortran-12.2-universal.pkg](https://mac.r-project.org/tools/gfortran-12.2-universal.pkg)
 
 ### Install LLVM
 
@@ -109,7 +111,7 @@ $ brew install llvm
 
 This installation time is lengthy and will install many dependencies. You can use this time to read ahead as the next steps require some nuance and finesse.
 
-It's a good idea to add LLVM to your PATH so that your Mac knows where to find these shiny new tools:
+Once installed, it's a good idea to add LLVM to your PATH so that your Mac knows where to find these shiny new tools:
 
 ```
 $ echo 'export PATH="/usr/local/opt/llvm/bin:$PATH"' >> ~/.bash_profile
