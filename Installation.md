@@ -14,7 +14,7 @@ R conveniently supplies toolchains called _Rtools_ to allow you to build from so
 It's a good idea to install _Rtools_ **before** installing any packages in R because many packages have code that needs to be build from source. You can re-download packages from source if you need to though. To see if all went well, try installing {EGAnet} from source:
 
 ```
-> install.packages("EGAnet", type = "source")
+> devtools::install_github("hfgolino/EGAnet", ref = "major-changes")
 ```
 
 If the package successfully installs, then you know you've set _Rtools_ up properly!
@@ -72,7 +72,7 @@ $ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/
 Homebrew is used to install and compile many software making it handy regardless of installing R. Once Homebrew is installed, you can add it to your PATH. There is usually some output that says how to do this step after your Homebrew has installed. It will look something like this:
 
 ```
-$ echo 'eval "$/usr/local/bin/brew shellenv)"' >> ~/.bash_profile
+$ echo 'eval "$(/usr/local/bin/brew shellenv)"' >> ~/.bash_profile
 ```
 
 and
@@ -82,6 +82,8 @@ $ eval "$(/usr/local/bin/brew shellenv)"
 ```
 
 Run these lines of code in your terminal and you should be set. Check your version with the code above to ensure it's been installed.
+
+<!---
 
 ### Install clang
 
@@ -93,9 +95,11 @@ Pay attention to the version because you'll need to export clang to your PATH:
 $ export PATH=/usr/local/clang8/bin:$PATH
 ```
 
+--->
+
 ### Install gfortran
 
-On the same page as clang, you can download gfortran: [https://cran.r-project.org/bin/macosx/tools/](https://cran.r-project.org/bin/macosx/tools/)
+You can download gfortran directly from R: [https://cran.r-project.org/bin/macosx/tools/](https://cran.r-project.org/bin/macosx/tools/)
 
 Make sure to download and install the latest version that works with your Mac OS X version.
 
@@ -138,9 +142,19 @@ For example, on the Mac used for this demonstration, the clang version was `clan
 
 Once downloaded, you can unzip the tarball in your Downloads folder. You'll notice a directory system will appear such as `/usr/local/include` and `/usr/local/lib`. Copy these files into _your_ `/usr/local/include` and `usr/local/lib` directories (search '/usr/local' if you don't know where these directories are located).
 
+### Install `lib*`
+
+There are many, many libraries that need to be installed. These can all be installed at the same time but fair warning: This step will take some time:
+
+```
+$ brew install gsl openssl libgit2 freetype harfbuzz fribidi libjpeg libtiff
+```
+
+Many of these libraries have dependencies so although this list of libraries might seem long, the number of libraries that will be installed is longer. 
+
 ### Create your Makevars file
 
-The final step is to tell R with what to compile your packages. Your Makevars file tells R just that. You can setup your Makevars using:
+The next step is in R. The Makevars job is to tell your computer (and R) what libraries and configurations to compile your packages with. You can setup your Makevars using:
 
 ```
 > usethis::edit_r_makevars()
@@ -152,11 +166,11 @@ With the Makevars file created, copy and paste the text below into the file:
 
 ```
 # Source for assignments below: https://stackoverflow.com/questions/43595457/alternate-compiler-for-installing-r-packages-clang-error-unsupported-option
-CC = /usr/local/opt/llvm/bin/clang
-CXX = /usr/local/opt/llvm/bin/clang++
-CXX11 = /usr/local/opt/llvm/bin/clang++
-CXX14 = /usr/local/opt/llvm/bin/clang++ # needed for {rpf}
-CXX17 = /usr/local/opt/llvm/bin/clang++ # needed for {OpenMx}
+CC = /usr/local/opt/llvm/clang
+CXX = /usr/local/opt/llvm/clang++
+CXX11 = /usr/local/opt/llvm/clang++
+CXX14 = /usr/local/opt/llvm/clang++
+CXX17 = /usr/local/opt/llvm/clang++
 
 # Source for flags below: https://mac.r-project.org/openmp/
 CPPFLAGS += -Xclang -fopenmp
@@ -165,13 +179,7 @@ LDFLAGS += -lomp
 
 Save and close the Makevars file. Restart R/RStudio.
 
-### Install GSL
-
-You can use Homebrew to install the General Scientific Library (GSL) for C/C++:
-
-```
-$ brew install gsl
-```
+This Makevars file is "simple" in that it only tells R what compiler to use for C and C++ code as well as to use OpenMP. There are many and more flags configurations and settings but these ones will do.
 
 ### Install {XML}
 
@@ -198,16 +206,16 @@ You'll want to use this path next...
 In R, you can go ahead and install {XML} but you'll want to set up the `configure.vars` to include this path to the `xml2-config` file:
 
 ```
-install.packages("XML", configure.vars = "XML_CONFIG=/usr/local/Cellar/libxml2/2.11.4_1/bin/xml2-config")
+> install.packages("XML", configure.vars = "XML_CONFIG=/usr/local/Cellar/libxml2/2.11.4_1/bin/xml2-config")
 ```
 
 With some luck, this install should work. If it doesn't, try setting your paths, flags, and configs suggested by Homebrew. For example, something like this:
 
 ```
-echo 'export PATH="/usr/local/opt/libxml2/bin:$PATH"' >> ~/.bash_profile
-export LDFLAGS="-L/usr/local/opt/libxml2/lib"
-export CPPFLAGS="-I/usr/local/opt/libxml2/include"
-export PKG_CONFIG_PATH="/usr/local/opt/libxml2/lib/pkgconfig"
+$ echo 'export PATH="/usr/local/opt/libxml2/bin:$PATH"' >> ~/.bash_profile
+$ export LDFLAGS="-L/usr/local/opt/libxml2/lib"
+$ export CPPFLAGS="-I/usr/local/opt/libxml2/include"
+$ export PKG_CONFIG_PATH="/usr/local/opt/libxml2/lib/pkgconfig"
 ```
 
 With these set, try installing {XML} with the `configure.vars = "XML_CONFIG="` again.
@@ -217,7 +225,7 @@ With these set, try installing {XML} with the `configure.vars = "XML_CONFIG="` a
 If you've made it this far, then you're ready to try to install {EGAnet} from source. Let's do it:
 
 ```
-> install.packages("EGAnet", type = "source")
+> devtools::install_github("hfgolino/EGAnet", ref = "major-changes")
 ```
 
 If {EGAnet} successfully installs, then everything worked correctly.
