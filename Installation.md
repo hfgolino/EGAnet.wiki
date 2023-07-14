@@ -18,7 +18,7 @@ R conveniently supplies toolchains called _Rtools_ to allow you to build package
 It's a good idea to install _Rtools_ **before** installing any packages in R because many packages have code that needs to be build from source. You can re-download packages from source if you need to though. To see if all went well, try installing {EGAnet} from source:
 
 ```
-> devtools::install_github("hfgolino/EGAnet", ref = "major-changes")
+> devtools::install_github("hfgolino/EGAnet", ref = "reproducible-eganet")
 ```
 
 If the package successfully installs, then you know you've set _Rtools_ up properly!
@@ -249,7 +249,7 @@ With some luck, this install should work.
 If you've made it this far, then you're ready to try to install {EGAnet} from source. Let's do it:
 
 ```
-> devtools::install_github("hfgolino/EGAnet", ref = "major-changes")
+> devtools::install_github("hfgolino/EGAnet", ref = "reproducible-eganet")
 ```
 
 If {EGAnet} successfully installs, then everything worked correctly.
