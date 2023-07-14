@@ -1,5 +1,3 @@
-## Guide to Faster {EGAnet} (and R) Plots
-
 {EGAnet} leverages the {GGally} package to plot its networks in R. Everyone likes a good plot but waiting to see the results of the plot can be a pain. Networks are complex to plot because every node is a point and every edge is a line.
 
 The base graphics backend for RStudio is pretty slow. Fortunately, there is a better, faster way and its platform-independent.
