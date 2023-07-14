@@ -1,10 +1,14 @@
-Building packages with C/C++ and Fortran code often requires a bit more than your usual R/RStudio installation. Packages with these code require building from source to compile them. Below is a step-by-step guide to walk you through installing additional components needed to maximize your experience with {EGAnet}.
+Building packages with C/C++ and Fortran code often requires a bit more than your usual R/RStudio installation. Packages with these code require building from source to compile them. Below is a step-by-step guide to walk you through installing additional components for that will maximize your experience with {EGAnet} (and many other packages).
+
+_The effect of these additional installations is maximized when done with a fresh R install and prior to installing any R packages_ 
+
+OS Quick Links: [Windows](#Windows) | [Mac](#Mac) | [Ubuntu](#Ubuntu)
 
 # Windows
 
 ### Install Rtools
 
-R conveniently supplies toolchains called _Rtools_ to allow you to build from source. There are different versions of _Rtools_ that should correspond to your current version of R (type `R.version.string` into your console of R/RStudio to find out what version you have). Here are some quick links to jump you to your _Rtools_ version:
+R conveniently supplies toolchains called _Rtools_ to allow you to build packages from source. There are different versions of _Rtools_ that should correspond to your current version of R (type `R.version.string` into your console of R/RStudio to find out what version you have). Here are some quick links to jump you to your _Rtools_ version:
 
 * [4.3.x](https://cran.r-project.org/bin/windows/Rtools/rtools43/rtools.html)
 * [4.2.x](https://cran.r-project.org/bin/windows/Rtools/rtools42/rtools.html)
@@ -37,7 +41,7 @@ If you have Xcode, then you should see output that looks like this:
 xcode-select version 2373
 ```
 
-Your version might differ from the one above but if you can see a version number, then you have Xcode and can skip ahead to [Homebrew](https://github.com/hfgolino/EGAnet/wiki/Installation#Homebrew).
+Your version might differ from the one above but if you can see a version number, then you have Xcode and can skip ahead to [Homebrew](https://github.com/hfgolino/EGAnet/wiki/Installation#install-homebrew).
 
 If you don't have Xcode, then you'll need to install it. Installing XCode requires administrator privileges so make sure you are an admin and have your password handy. Type the following code into your terminal
 
@@ -61,7 +65,7 @@ If you have Homebrew installed, then you should see the version pop up:
 Homebrew 4.0.28
 ```
 
-Your version might differ from the one above but if you can see a version number, then you have Homebrew and can skip ahead to clang.
+Your version might differ from the one above but if you can see a version number, then you have Homebrew. Assuming you've already added Homebrew to your PATH, you can skip ahead to [gcc](#install-gcc). If not, continue reading past the initial install.
 
 If you don't see a version number, then you'll need to install Homebrew. Enter the following code in your terminal:
 
@@ -85,7 +89,7 @@ Run these lines of code in your terminal and you should be set. Check your versi
 
 ### Install gcc
 
-gcc is a compiling engine that makes C/C++ and Fortran go. As with Xcode and Homebrew, ou can check if you already have gcc on your computer:
+gcc is a compiling engine that makes C/C++ and Fortran go. As with Xcode and Homebrew, you can check if you already have gcc on your computer:
 
 ```
 $ gcc --version
@@ -156,21 +160,23 @@ $ clang --version
 
 For example, on the Mac used for this demonstration, the clang version was `clang-1200.x` so the install needed was `LLVM 10.0.0`
 
-Once downloaded, you can unzip the tarball in your Downloads folder. You'll notice a directory system will appear such as `/usr/local/include` and `/usr/local/lib`. Copy these files into _your_ `/usr/local/include` and `usr/local/lib` directories (search '/usr/local' if you don't know where these directories are located).
+Once downloaded, you can unzip the tarball in your `Downloads` folder. You'll notice a directory system will appear such as `/usr/local/include` and `/usr/local/lib`. Copy these files into _your_ `/usr/local/include` and `usr/local/lib` directories (search '/usr/local' if you don't know where these directories are located).
 
 ### Install `lib*`
 
-There are many, many libraries that need to be installed. These can all be installed at the same time but fair warning: This step will take some time:
+There are many, many libraries that need to be installed. These can all be installed at the same time but fair warning: This step will take some time.
 
 ```
 $ brew install gsl openssl libgit2 freetype harfbuzz fribidi libjpeg libtiff glpk
 ```
 
-Many of these libraries have dependencies so although this list of libraries might seem long, the number of libraries that will be installed is longer. 
+Many of these libraries have dependencies so although this list of libraries might seem long, the number of libraries that will be installed is longer.
+
+_This list is NOT exhaustive. Because Mac is Unix-based, it allows the freedom to install libraries as they are needed. This freedom puts some onus on the user to install libraries as they are needed. If you run across an error that says `file not found` about a `some_file.h` or `some_file.o` file, then more than likely you need to install a library. Some R packages will tell you which library while others will not. Copy and paste the error into ChatGPT or a conversational AI of your choice to have them help guide you through which files belong to which libraries._
 
 ### Create your Makevars file
 
-The next step is in R. The Makevars job is to tell your computer (and R) what libraries and configurations to compile your packages with. You can setup your Makevars using:
+The next step is in R. The Makevars job is to tell your computer (and R) what libraries and configurations to compile your packages with. You can setup your Makevars file using:
 
 ```
 > usethis::edit_r_makevars()
@@ -190,9 +196,19 @@ CXX17 = /usr/local/opt/llvm/bin/clang++
 
 # Source for flags below: https://mac.r-project.org/openmp/
 # Need `*/llvm/include` and `*/llvm/lib` for proper headers
-CPPFLAGS = -I/usr/local/opt/llvm/include -Xclang -fopenmp
-LDFLAGS = -L/usr/local/opt/llvm/lib -lomp
+CPPFLAGS += -I/usr/local/opt/llvm/include -Xclang -fopenmp
+LDFLAGS += -L/usr/local/opt/llvm/lib -lomp
+CXXFLAGS += -I/usr/local/Cellar
+
+# Fortran configuration
+FC = gfortran
+FLIBS = -L/usr/local/Cellar/gcc/13.1.0/lib/gcc/13 -lgfortran -lquadmath -lm
+FFLAGS = -g O2
 ```
+
+NOTE on `CXXFLAGS`: the path to `CXXFLAGS` will likely be different. Use `mdfind kind:folder gsl` to identify the path to access it. Replace the path above with your specific path: `CXXFLAGS += -I/usr/local/your_path`
+
+NOTE on `FLIBS`: the path to your `FLIBS` will likely be different. Use `mdfind gfortran` to identify the path to your `gcc` version of `gfortran`. Replace the path above with your specific path but keep the `-` flags: `FLIBS = usr/local/your_path_to/gcc/VERSION/lib/gcc/VERSION -lgfortran -lquadmath -lm`
 
 Save and close the Makevars file. Restart R/RStudio.
 
