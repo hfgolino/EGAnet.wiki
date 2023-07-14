@@ -83,7 +83,23 @@ $ eval "$(/usr/local/bin/brew shellenv)"
 
 Run these lines of code in your terminal and you should be set. Check your version with the code above to ensure it's been installed.
 
-<!---
+### Install gcc
+
+gcc is a compiling engine that makes C/C++ and Fortran go. As with Xcode and Homebrew, ou can check if you already have gcc on your computer:
+
+```
+$ gcc --version
+```
+
+gcc is unlikely to be on your computer _unless_ you've installed it before. To install gcc, you can use Homebrew:
+
+```
+$ brew install gcc
+```
+
+The installation might take a while. There are several dependencies that will install prior to gcc, so hang tight. After the installation completes, you can check your version to ensure proper installation.
+
+<!--- gcc and llvm should cover gfortran and clang, respectively
 
 ### Install clang
 
@@ -95,8 +111,6 @@ Pay attention to the version because you'll need to export clang to your PATH:
 $ export PATH=/usr/local/clang8/bin:$PATH
 ```
 
---->
-
 ### Install gfortran
 
 You can download gfortran directly from R: [https://cran.r-project.org/bin/macosx/tools/](https://cran.r-project.org/bin/macosx/tools/)
@@ -104,6 +118,8 @@ You can download gfortran directly from R: [https://cran.r-project.org/bin/macos
 Make sure to download and install the latest version that works with your Mac OS X version.
 
 For R versions +4.3.0, you can download the Fortran 12.2 compiler: [https://mac.r-project.org/tools/gfortran-12.2-universal.pkg](https://mac.r-project.org/tools/gfortran-12.2-universal.pkg)
+
+--->
 
 ### Install LLVM
 
@@ -147,7 +163,7 @@ Once downloaded, you can unzip the tarball in your Downloads folder. You'll noti
 There are many, many libraries that need to be installed. These can all be installed at the same time but fair warning: This step will take some time:
 
 ```
-$ brew install gsl openssl libgit2 freetype harfbuzz fribidi libjpeg libtiff
+$ brew install gsl openssl libgit2 freetype harfbuzz fribidi libjpeg libtiff glpk
 ```
 
 Many of these libraries have dependencies so although this list of libraries might seem long, the number of libraries that will be installed is longer. 
@@ -166,15 +182,16 @@ With the Makevars file created, copy and paste the text below into the file:
 
 ```
 # Source for assignments below: https://stackoverflow.com/questions/43595457/alternate-compiler-for-installing-r-packages-clang-error-unsupported-option
-CC = /usr/local/opt/llvm/clang
-CXX = /usr/local/opt/llvm/clang++
-CXX11 = /usr/local/opt/llvm/clang++
-CXX14 = /usr/local/opt/llvm/clang++
-CXX17 = /usr/local/opt/llvm/clang++
+CC = /usr/local/opt/llvm/bin/clang
+CXX = /usr/local/opt/llvm/bin/clang++
+CXX11 = /usr/local/opt/llvm/bin/clang++
+CXX14 = /usr/local/opt/llvm/bin/clang++
+CXX17 = /usr/local/opt/llvm/bin/clang++
 
 # Source for flags below: https://mac.r-project.org/openmp/
-CPPFLAGS += -Xclang -fopenmp
-LDFLAGS += -lomp
+# Need `*/llvm/include` and `*/llvm/lib` for proper headers
+CPPFLAGS = -I/usr/local/opt/llvm/include -Xclang -fopenmp
+LDFLAGS = -L/usr/local/opt/llvm/lib -lomp
 ```
 
 Save and close the Makevars file. Restart R/RStudio.
@@ -209,16 +226,7 @@ In R, you can go ahead and install {XML} but you'll want to set up the `configur
 > install.packages("XML", configure.vars = "XML_CONFIG=/usr/local/Cellar/libxml2/2.11.4_1/bin/xml2-config")
 ```
 
-With some luck, this install should work. If it doesn't, try setting your paths, flags, and configs suggested by Homebrew. For example, something like this:
-
-```
-$ echo 'export PATH="/usr/local/opt/libxml2/bin:$PATH"' >> ~/.bash_profile
-$ export LDFLAGS="-L/usr/local/opt/libxml2/lib"
-$ export CPPFLAGS="-I/usr/local/opt/libxml2/include"
-$ export PKG_CONFIG_PATH="/usr/local/opt/libxml2/lib/pkgconfig"
-```
-
-With these set, try installing {XML} with the `configure.vars = "XML_CONFIG="` again.
+With some luck, this install should work.
 
 ### Install {EGAnet}
 
