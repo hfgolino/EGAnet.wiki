@@ -37,7 +37,7 @@ If you have Xcode, then you should see output that looks like this:
 xcode-select version 2373
 ```
 
-Your version might differ from the one above but if you can see a version number, then you have Xcode and can skip ahead to [Homebrew](#Homebrew).
+Your version might differ from the one above but if you can see a version number, then you have Xcode and can skip ahead to [Homebrew](https://github.com/hfgolino/EGAnet/wiki/Installation#Homebrew).
 
 If you don't have Xcode, then you'll need to install it. Installing XCode requires administrator privileges so make sure you are an admin and have your password handy. Type the following code into your terminal
 
