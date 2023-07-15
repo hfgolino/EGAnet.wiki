@@ -2,7 +2,7 @@ Building packages with C/C++ and Fortran code often requires a bit more than you
 
 _The effect of these additional installations is maximized when done with a fresh R install and prior to installing any R packages_ 
 
-OS Quick Links: [Windows](#Windows) | [Mac](#Mac) | [Ubuntu](#Ubuntu)
+OS Quick Links: [Windows](#windows) | [Mac](#mac) | [Ubuntu](#ubuntu)
 
 # Windows
 
@@ -241,6 +241,8 @@ In R, you can go ahead and install {XML} but you'll want to set up the `configur
 ```
 > install.packages("XML", configure.vars = "XML_CONFIG=/usr/local/Cellar/libxml2/2.11.4_1/bin/xml2-config")
 ```
+
+Here's a template for the `configure.vars`: `"XML_CONFIG=/your/path/to/libxml2/VERSION/bin/xml2-config"`
 
 With some luck, this install should work.
 
