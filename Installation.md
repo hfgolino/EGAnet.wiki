@@ -300,6 +300,30 @@ After installing these libraries, then installing {EGAnet} from source is a cinc
 
 The biggest requirement for the installation process is patience (especially for a clean install). If performing a clean install of R/RStudio, then it's recommended to first install the libraries above _before_ installing R. By installing the prerequisite libraries before R, you'll ensure that every R package has its needed libraries to operate at full capacity. Installing the libraries after packages have already been installed doesn't affect functionality but you may not achieve optimal performance.
 
+### Basic Makevars
+
+The next step is to setup your Makevars file. Linux and R pull the proper compilers for everything but there are additional flags that are useful. For completeness, however, all gcc compilers are listed.
+
+First, create/edit your Makevars file using the R code:
+
+```
+> file.edit("~/.R/Makevars")
+```
+
+Then, copy and paste the following into the file:
+
+```
+CC = gcc
+CXX = g++
+CXX = g++
+CXX = g++
+CXX = g++
+CXX = g++
+CXX = g++
+```
+
+enabling-openblas-optional
+
 ### Enabling OpenBLAS (optional)
 
 To use OpenBLAS (**Open** **B**asic **L**inear **A**lgebra **S**ubprograms), you need to tell your system to use it. With the libraries installed above, you've already installed OpenBLAS. To tell your system to use it, you can update your settings:
