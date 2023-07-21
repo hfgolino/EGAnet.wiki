@@ -289,7 +289,7 @@ replacing `folder_name` with a folder (directory) you'd like to find.
 Much of the requirements for Ubuntu/Linux are in the form of libraries. There are many libraries that need to be installed but many of them are dependencies. The core libraries that need to be installed, which will automatically install other needed dependencies, are:
 
 ```
-$ sudo apt install cmake gfortran libopenblas-dev libxml2-dev libgsl-dev libssl-dev libgit2-dev libfontconfig1-dev libharfbuzz-dev libfribidi-dev libfreetype6-dev libpng-dev libtiff5-dev libjpeg-dev libcurl4-openssl-dev -y
+$ sudo apt install cmake gfortran libomp-dev libopenblas-dev libxml2-dev libgsl-dev libssl-dev libgit2-dev libfontconfig1-dev libharfbuzz-dev libfribidi-dev libfreetype6-dev libpng-dev libtiff5-dev libjpeg-dev libcurl4-openssl-dev -y
 ```
 
 After installing these libraries, then installing {EGAnet} from source is a cinch:
@@ -302,7 +302,45 @@ The biggest requirement for the installation process is patience (especially for
 
 ### Enabling OpenBLAS (optional)
 
-Coming soon...
+To use OpenBLAS (**Open** **B**asic **L**inear **A**lgebra **S**ubprograms), you need to tell your system to use it. With the libraries installed above, you've already installed OpenBLAS. To tell your system to use it, you can update your settings:
+
+```
+$ sudo update-alternatives --config liblapack.so.3-x86_64-linux-gnu
+```
+
+When running this code in your terminal, you'll see output that looks something like this:
+
+```
+There are 4 choices for the alternative liblapack.so.3-x86_64-linux-gnu (providing /usr/lib/x86_64-linux-gnu/liblapack.so.3).
+
+  Selection    Path                                                       Priority   Status
+------------------------------------------------------------
+  0            /usr/lib/x86_64-linux-gnu/openblas-pthread/liblapack.so.3    100      auto mode
+  1            /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3              10       manual mode
+  2            /usr/lib/x86_64-linux-gnu/libopenblas.so.0                   10       manual mode
+* 3            /usr/lib/x86_64-linux-gnu/openblas-openmp/liblapack.so.3     95       manual mode
+  4            /usr/lib/x86_64-linux-gnu/openblas-pthread/liblapack.so.3    100      manual mode
+
+Press <enter> to keep the current choice[*], or type selection number: 3
+```
+
+You'll want to select the option that reads `/usr/lib/x86_64-linux-gnu/openblas-openmp/liblapack.so.3`. For this demonstration, this selection was `3`. Press `ENTER` after typing your selection.
+
+You'll want to repeat this process for three other LAPACK and BLAS options:
+
+```
+$ sudo update-alternatives --config liblapack.so-x86_64-linux-gnu
+$ sudo update-alternatives --config libblas.so.3-x86_64-linux-gnu
+$ sudo update-alternatives --config libblas.so-x86_64-linux-gnu
+```
+
+For each one, you'll want to select the option that reads `openblas-openmp`.
+
+**Additional Resources**
+
+Performance and additional guidance on configuration: [https://csantill.github.io/RPerformanceWBLAS/](https://csantill.github.io/RPerformanceWBLAS/)
+
+Quick 'n' easy installation: [https://prdm0.github.io/ropenblas/](https://prdm0.github.io/ropenblas/)
 
 ### Common Hiccups
 
