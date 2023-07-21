@@ -286,16 +286,12 @@ replacing `folder_name` with a folder (directory) you'd like to find.
 
 # Ubuntu/Linux
 
+### Install `lib*`
+
 Much of the requirements for Ubuntu/Linux are in the form of libraries. There are many libraries that need to be installed but many of them are dependencies. The core libraries that need to be installed, which will automatically install other needed dependencies, are:
 
 ```
 $ sudo apt install cmake gfortran libomp-dev libopenblas-dev libxml2-dev libgsl-dev libssl-dev libgit2-dev libfontconfig1-dev libharfbuzz-dev libfribidi-dev libfreetype6-dev libpng-dev libtiff5-dev libjpeg-dev libcurl4-openssl-dev -y
-```
-
-After installing these libraries, then installing {EGAnet} from source is a cinch:
-
-```
-> devtools::install_github("hfgolino/EGAnet", ref = "reproducible-eganet")
 ```
 
 The biggest requirement for the installation process is patience (especially for a clean install). If performing a clean install of R/RStudio, then it's recommended to first install the libraries above _before_ installing R. By installing the prerequisite libraries before R, you'll ensure that every R package has its needed libraries to operate at full capacity. Installing the libraries after packages have already been installed doesn't affect functionality but you may not achieve optimal performance.
@@ -315,14 +311,28 @@ Then, copy and paste the following into the file:
 ```
 CC = gcc
 CXX = g++
-CXX = g++
-CXX = g++
-CXX = g++
-CXX = g++
-CXX = g++
+CXX11 = g++
+CXX14 = g++
+CXX17 = g++
+
+CFLAGS += -O3 -fPIC -fopenmp
+CXXFLAGS += -O3 -fPIC -fopenmp
+CXX11FLAGS += -O3 -fPIC -fopenmp
+CXX14FLAGS += -O3 -fPIC -fopenmp
+CXX17FLAGS += -O3 -fPIC -fopenmp
 ```
 
-enabling-openblas-optional
+Save and close the file, then restart R/RStudio.
+
+If you follow through on [enabling OpenBLAS](#enabling-openblas-optional) below, then you can add the flags `-llapack` and `-lopenblas` after each `-fopenmp` in the code above. Be sure to save after adding these flags.
+
+### Install {EGAnet}
+
+After installing these libraries, then installing {EGAnet} from source is a cinch:
+
+```
+> devtools::install_github("hfgolino/EGAnet", ref = "reproducible-eganet")
+```
 
 ### Enabling OpenBLAS (optional)
 
