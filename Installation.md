@@ -2,7 +2,7 @@ Building packages with C/C++ and Fortran code often requires a bit more than you
 
 _The effect of these additional installations is maximized when done with a fresh R install and prior to installing any R packages_ 
 
-OS Quick Links: [Windows](#windows) | [Mac](#mac) | [Ubuntu](#ubuntu)
+OS Quick Links: [Windows](#windows) | [Mac](#mac) | [Ubuntu/Linux](#ubuntulinux)
 
 # Windows
 
@@ -152,7 +152,9 @@ $ export CPPFLAGS="-I/usr/local/opt/llvm/include"
 
 To install OpenMP, you'll need to head to the OpenMP section of Mac R Project: [https://mac.r-project.org/openmp/](https://mac.r-project.org/openmp/)
 
-You can download the tarball associated with your clang version:
+![image](https://github.com/hfgolino/EGAnet/assets/32655669/4011df4a-4553-4e62-9797-6e3f8c053c35)
+
+You can download the `*-Release.tar.gz` tarball associated with your clang version:
 
 ```
 $ clang --version
@@ -282,6 +284,42 @@ replacing `folder_name` with a folder (directory) you'd like to find.
 
 [Tools for Mac](https://cran.r-project.org/bin/macosx/tools/)
 
-# Ubuntu
+# Ubuntu/Linux
+
+Much of the requirements for Ubuntu/Linux are in the form of libraries. There are many libraries that need to be installed but many of them are dependencies. The core libraries that need to be installed, which will automatically install other needed dependencies, are:
+
+```
+$ sudo apt install cmake gfortran libopenblas-dev libxml2-dev libgsl-dev libssl-dev libgit2-dev libfontconfig1-dev libharfbuzz-dev libfribidi-dev libfreetype6-dev libpng-dev libtiff5-dev libjpeg-dev libcurl4-openssl-dev -y
+```
+
+After installing these libraries, then installing {EGAnet} from source is a cinch:
+
+```
+> devtools::install_github("hfgolino/EGAnet", ref = "reproducible-eganet")
+```
+
+The biggest requirement for the installation process is patience (especially for a clean install). If performing a clean install of R/RStudio, then it's recommended to first install the libraries above _before_ installing R. By installing the prerequisite libraries before R, you'll ensure that every R package has its needed libraries to operate at full capacity. Installing the libraries after packages have already been installed doesn't affect functionality but you may not achieve optimal performance.
+
+### Enabling OpenBLAS (optional)
 
 Coming soon...
+
+### Common Hiccups
+
+Sometimes there are hiccups installing packages even though you have all the dependencies. Here are some common ones:
+
+```
+mv: cannot move '...' to '...':
+    Permission denied
+ERROR: moving to final location failed
+```
+
+If you see this error, then you should try to install the first package you see associated with this error _by itself_. Sometimes R gets its hands full installing many packages and the locks on the packages don't allow packages to be stored in their final location.
+
+If installing the package by itself doesn't work, then you can try an additional option that _almost_ always works:
+
+```
+> install.packages("NAME_OF_PACKAGE", INSTALL_opts = "--no-lock")
+```
+
+Adding the `INSTALL_opts = "--no-lock"` option will avoid locking the package during installation, which is the source of the issue (most of the time, locking the package during installation is OK but sometimes not).
