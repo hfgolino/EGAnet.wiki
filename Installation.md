@@ -18,7 +18,7 @@ R conveniently supplies toolchains called _Rtools_ to allow you to build package
 It's a good idea to install _Rtools_ **before** installing any packages in R because many packages have code that needs to be build from source. You can re-download packages from source if you need to though. To see if all went well, try installing {EGAnet} from source:
 
 ```
-> devtools::install_github("hfgolino/EGAnet", ref = "reproducible-eganet")
+> devtools::install_github("hfgolino/EGAnet", ref = "no-cpp")
 ```
 
 If the package successfully installs, then you know you've set _Rtools_ up properly!
@@ -123,8 +123,6 @@ Make sure to download and install the latest version that works with your Mac OS
 
 For R versions +4.3.0, you can download the Fortran 12.2 compiler: [https://mac.r-project.org/tools/gfortran-12.2-universal.pkg](https://mac.r-project.org/tools/gfortran-12.2-universal.pkg)
 
---->
-
 ### Install LLVM
 
 To install LLVM, you can use Homebrew:
@@ -164,6 +162,8 @@ For example, on the Mac used for this demonstration, the clang version was `clan
 
 Once downloaded, you can unzip the tarball in your `Downloads` folder. You'll notice a directory system will appear such as `/usr/local/include` and `/usr/local/lib`. Copy these files into _your_ `/usr/local/include` and `usr/local/lib` directories (search '/usr/local' if you don't know where these directories are located).
 
+--->
+
 ### Install `lib*`
 
 There are many, many libraries that need to be installed. These can all be installed at the same time but fair warning: This step will take some time.
@@ -175,6 +175,8 @@ $ brew install pkg-config gsl openssl libgit2 freetype harfbuzz fribidi libjpeg 
 Many of these libraries have dependencies so although this list of libraries might seem long, the number of libraries that will be installed is longer.
 
 _This list is NOT exhaustive. Because Mac is Unix-based, it allows the freedom to install libraries as they are needed. This freedom puts some onus on the user to install libraries as they are needed. If you run across an error that says `file not found` about a `some_file.h` or `some_file.o` file, then more than likely you need to install a library. Some R packages will tell you which library while others will not. Copy and paste the error into ChatGPT or a conversational AI of your choice to have them help guide you through which files belong to which libraries._
+
+<!---
 
 ### Create your Makevars file
 
@@ -216,6 +218,8 @@ Save and close the Makevars file. Restart R/RStudio.
 
 This Makevars file is "simple" in that it only tells R what compiler to use for C and C++ code as well as to use OpenMP. There are many and more flags configurations and settings but these ones will do.
 
+--->
+
 ### Install {XML}
 
 {XML} is an R package dependency for many R packages and can be relatively tricky to set up. The reason ends up being that the `xml2` library can be in multiple places across your computer and you need to use the proper configuration to install {XML}.
@@ -253,7 +257,7 @@ With some luck, this install should work.
 If you've made it this far, then you're ready to try to install {EGAnet} from source. Let's do it:
 
 ```
-> devtools::install_github("hfgolino/EGAnet", ref = "reproducible-eganet")
+> devtools::install_github("hfgolino/EGAnet", ref = "no-cpp")
 ```
 
 If {EGAnet} successfully installs, then everything worked correctly.
@@ -331,7 +335,7 @@ If you follow through on [enabling OpenBLAS](#enabling-openblas-optional) below,
 After installing these libraries, then installing {EGAnet} from source is a cinch:
 
 ```
-> devtools::install_github("hfgolino/EGAnet", ref = "reproducible-eganet")
+> devtools::install_github("hfgolino/EGAnet", ref = "no-cpp")
 ```
 
 ### Enabling OpenBLAS (optional)
