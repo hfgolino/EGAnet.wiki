@@ -169,7 +169,7 @@ Once downloaded, you can unzip the tarball in your `Downloads` folder. You'll no
 There are many, many libraries that need to be installed. These can all be installed at the same time but fair warning: This step will take some time.
 
 ```
-$ brew install gsl openssl libgit2 freetype harfbuzz fribidi libjpeg libtiff glpk
+$ brew install pkg-config gsl openssl libgit2 freetype harfbuzz fribidi libjpeg libtiff glpk
 ```
 
 Many of these libraries have dependencies so although this list of libraries might seem long, the number of libraries that will be installed is longer.
