@@ -61,42 +61,40 @@ The same benchmark comparison for the xoshiro128++ was performed for generating 
 _N_ = 10
 ```
 Unit: nanoseconds
-         expr   min    lq    mean median    uq   max neval cld
-       EGAnet 13500 13800 14339.6  13900 14100 31300   500  a 
- RcppZiggurat   800   900  1092.0   1000  1100 16400   500   b
-        rnorm   900  1100  1225.2   1100  1200  7100   500   b
+         expr  min   lq   mean median   uq   max neval cld
+       EGAnet 1200 1400 1503.0   1400 1550 14400   500 a  
+ RcppZiggurat  900 1000 1192.0   1100 1200 20100   500  b 
+        rnorm 1000 1200 1357.2   1250 1400  8100   500   c
 ```
 
 _N_ = 100
 ```
 Unit: microseconds
-         expr  min   lq    mean median   uq  max neval cld
-       EGAnet 13.6 13.9 14.2456   14.1 14.2 43.5   500 a  
- RcppZiggurat  1.2  1.4  1.6434    1.5  1.6 15.7   500  b 
-        rnorm  3.6  3.9  4.5046    4.1  4.4 71.2   500   c
+         expr min  lq   mean median  uq  max neval cld
+       EGAnet 1.6 1.9 2.1280    2.0 2.1 26.6   500 a  
+ RcppZiggurat 1.2 1.5 1.7160    1.6 1.7 12.6   500  b 
+        rnorm 3.7 4.0 4.5078    4.2 4.5 22.5   500   c
 ```
 
 _N_ = 1000
 ```
 Unit: microseconds
          expr  min   lq    mean median   uq  max neval cld
-       EGAnet 18.2 18.9 19.2566  19.10 19.4 35.2   500 a  
- RcppZiggurat  4.9  5.5  5.9126   5.75  6.0 34.2   500  b 
-        rnorm 32.7 33.9 34.9506  34.40 34.9 72.8   500   c
+       EGAnet  6.2  6.9  7.5046    7.2  7.5 24.9   500 a  
+ RcppZiggurat  5.1  6.0  6.6236    6.2  6.6 25.1   500  b 
+        rnorm 33.2 34.4 35.8978   34.9 35.9 61.6   500   c
 ```
 
 _N_ = 10000
 ```
 Unit: microseconds
-         expr   min    lq     mean median    uq    max neval cld
-       EGAnet  69.2  83.1  87.8464  84.30  86.7  153.6   500  a 
- RcppZiggurat  47.0  65.4  83.1800  66.60  69.8 6809.2   500  a 
-        rnorm 345.3 353.2 376.5020 356.05 367.1 6786.4   500   b
+         expr   min    lq     mean median     uq    max neval cld
+       EGAnet  53.3  67.9  80.2152  69.60  72.90 4536.8   500  a 
+ RcppZiggurat  47.6  64.3  67.3442  65.60  68.25  116.8   500  a 
+        rnorm 317.9 337.4 353.4864 339.45 345.50 4916.0   500   b
 ```
 
-Again, focusing on the median values, {EGAnet}'s implementation starts out the slowest when generating only 10 and 100 values. But flips to be faster than `rnorm` at about 1000 values. The switch in speed occurs around 500 values (or, in an applied sense, 50 cases and 10 variables). {RcppZiggurat}'s implementation is fastest through the tests (and maintains superiority into _N_ > 1000000).
-
-Using {RcppZiggurat} in {EGAnet} comes with a caveat: C++ and Macs don't mix well. The build tools required and set up of those tools can be challenging and time-consuming. With {EGAnet}'s Ziggurat based in C and using xoshiro128++, there is a trade-off of some speed for ease of installation and statistical quality.
+Again, focusing on the median values, {EGAnet}'s implementation starts out the slowest when generating only 10 values. After, {EGAnet}'s Ziggurat keeps pace with {RcppZiggurat}'s implementation. The gap starts to widen as _N_ becomes greater than 1000000 with {RcppZiggurat}'s median 5.54 milliseconds and {EGAnet}'s median 6.18 milliseconds. In practice, the difference between {EGAnet} and {RcppZiggurat} will be negligible.
 
 ## Reproducibility
 
