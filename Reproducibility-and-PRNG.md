@@ -56,7 +56,7 @@ Focusing on the median values, the pattern becomes clear: xoshiro256++ is 2x fas
 
 ### Ziggurat
 
-The Ziggurat method ([Marsaglia & Tsang, 2000](https://doi.org/10.18637/jss.v005.i08)) is a fast and robust method for generating random normal data ([Thomas et al., 2007](https://doi.org/10.1145/1287620.1287622)). Dirk Eddelbuettel has a fantastic write-up on the approach and his C++ implementation {[RcppZiggurat](https://cran.r-project.org/web/packages/RcppZiggurat/vignettes/RcppZiggurat.pdf)}, so details are not provided here. A major difference between the original and {RcppZiggurat}'s implementation and the implementation in {EGAnet} is that the xoshiro256++ is used to generate random uniform values. As Eddelbuettel compares in his write-up, a number of different generators can be used with the Ziggurat method (including the Mersenne-Twister). By using xoshiro256++, the robust statistical quality of the random uniform values are built into the Ziggurat method. The speed benefits of the xoshiro256++ also apply. 
+The Ziggurat method ([Marsaglia & Tsang, 2000](https://doi.org/10.18637/jss.v005.i08)) is a fast and robust method for generating random normal data ([Thomas et al., 2007](https://doi.org/10.1145/1287620.1287622)). Dirk Eddelbuettel has a fantastic write-up on the approach and his C++ implementation {[RcppZiggurat](https://cran.r-project.org/web/packages/RcppZiggurat/vignettes/RcppZiggurat.pdf)}, so details are not provided here. A major difference between the original and {RcppZiggurat}'s implementation and the implementation in {EGAnet} is that the xoshiro256++ is used to generate random uniform values. As Eddelbuettel compares in his write-up, a number of different generators can be used with the Ziggurat method (including the Mersenne-Twister; [Leong et al., 2005](https://doi.org/10.18637/jss.v012.i07)). By using xoshiro256++, the robust statistical quality of the random uniform values are built into the Ziggurat method. The speed benefits of the xoshiro256++ also apply. 
 
 The same benchmark comparison for the xoshiro256++ and the `sample` functions was performed for generating random normal data with the Ziggurat method. A comparison was performed between {EGAnet}'s Ziggurat, {RcppZiggurat}'s `zrnorm`, and base R's `rnorm`. Here's the comparison:
 
@@ -245,6 +245,8 @@ Notice that the results are very similar but they are not _exactly_ the same (fr
 
 ## References
 Blackman, D., & Vigna, S. (2021). Scrambled linear pseudorandom number generators. _ACM Transactions on Mathematical Software (TOMS)_, _47_(4), 1-32. https://doi.org/10.1145/3460772
+
+Leong, P. H., Zhang, G., Lee, D. U., Luk, W., & Villasenor, J. D. (2005). A Comment on the Implementation of the Ziggurat method. _Journal of Statistical Software_, _12_(7), 1-4. [https://doi.org/10.18637/jss.v012.i07](https://doi.org/10.18637/jss.v012.i07)
 
 Marsaglia, G., & Tsang, W. W. (2000). The ziggurat method for generating random variables. _Journal of Statistical Software_, _5_, 1-7. https://doi.org/10.18637/jss.v005.i08
 
