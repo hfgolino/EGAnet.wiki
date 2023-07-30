@@ -66,39 +66,39 @@ _N_ = 10
 ```
 Unit: nanoseconds
          expr  min   lq   mean median   uq   max neval cld
-       EGAnet 1100 1200 1343.4   1300 1400 14800   500 a  
- RcppZiggurat  800  900 1069.8   1000 1100 15000   500  b 
-        rnorm  900 1100 1219.0   1100 1250  7400   500   c
+       EGAnet 1300 1400 1515.2   1400 1500 15500   500 a  
+ RcppZiggurat  800  900 1169.4   1000 1100 26900   500  b 
+        rnorm 1000 1100 1318.8   1200 1400  7400   500   c
 ```
 
 _N_ = 100
 ```
 Unit: microseconds
          expr min  lq   mean median  uq  max neval cld
-       EGAnet 1.6 1.8 2.1080    1.9 2.0 18.2   500 a  
- RcppZiggurat 1.2 1.4 1.6778    1.5 1.7 15.5   500  b 
-        rnorm 3.6 4.0 4.6640    4.2 4.5 36.4   500   c
+       EGAnet 1.6 1.9 2.6648    2.0 2.2 32.4   500 a  
+ RcppZiggurat 1.2 1.4 1.7258    1.5 1.7 17.6   500  b 
+        rnorm 3.7 4.0 4.4048    4.1 4.4 70.6   500   c
 ```
 
 _N_ = 1000
 ```
 Unit: microseconds
-         expr  min   lq    mean median   uq  max neval cld
-       EGAnet  6.0  6.6  6.9604    6.8  7.1 27.2   500 a  
- RcppZiggurat  5.1  5.7  6.4838    5.9  6.2 28.7   500  b 
-        rnorm 32.4 33.4 34.5628   33.8 34.3 72.8   500   c
+         expr  min   lq    mean median   uq   max neval cld
+       EGAnet  6.1  6.9  7.9282   7.25  7.7  49.9   500  a 
+ RcppZiggurat  5.4  6.6  7.9688   7.00  7.3  82.3   500  a 
+        rnorm 32.9 34.3 36.5986  34.60 35.1 102.2   500   b
 ```
 
 _N_ = 10000
 ```
 Unit: microseconds
-         expr   min     lq     mean median     uq    max neval cld
-       EGAnet  54.6  67.95  73.3426   69.2  71.80  125.1   500  a 
- RcppZiggurat  45.8  65.10  79.5282   66.2  68.25 5138.7   500  a 
-        rnorm 318.3 338.10 353.6608  340.5 344.70 4911.3   500   b
+         expr   min     lq     mean median    uq    max neval cld
+       EGAnet  55.1  69.25  83.7548   71.4  73.7 6600.7   500  a 
+ RcppZiggurat  45.3  63.60  77.4220   64.7  66.4 5810.9   500  a 
+        rnorm 320.5 339.40 362.7910  344.6 353.0 7259.8   500   b
 ```
 
-Again, focusing on the median values, {EGAnet}'s implementation starts out the slowest when generating only 10 values. After, {EGAnet}'s Ziggurat keeps pace with {RcppZiggurat}'s implementation. The gap starts to widen as _N_ becomes greater than 1000000 with {RcppZiggurat}'s median 5.47 milliseconds and {EGAnet}'s median 6.24 milliseconds. In practice, the speed difference between {EGAnet} and {RcppZiggurat} will be negligible.
+Again, focusing on the median values, {EGAnet}'s implementation starts out the slowest when generating only 10 values. After, {EGAnet}'s Ziggurat keeps pace with {RcppZiggurat}'s implementation. The gap starts to widen as _N_ becomes greater than 1000000 with {RcppZiggurat}'s median 5.44 milliseconds and {EGAnet}'s median 6.38 milliseconds. In practice, the speed difference between {EGAnet} and {RcppZiggurat} will be negligible.
 
 ## Reproducibility
 
