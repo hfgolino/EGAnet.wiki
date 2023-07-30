@@ -10,91 +10,95 @@ Before getting into how {EGAnet} can make PRNG "reproducible", it's useful to kn
 
 The use of alternative PRNG for {EGAnet} was based on three goals: (1) PRNG results should be reproducible without affecting R's PRNG, (2) statistical quality, and (3) speed. The algorithms used in {EGAnet} are open-source and available in C. With the PRNG performed in C, all seeds set in C will not affect seeds set in R. This feature is valuable because it allows scripts with {EGAnet} functions that set seeds to not interrupt the seed you've already set.
 
-### xoshiro128++
+### xoshiro256++
 
-The [xoshiro128++](https://prng.di.unimi.it/) (Blackman & Vigna, 2021) algorithm is the workhorse of random number generation in {EGAnet}. The algorithm is used to generate random integers for seed setting and permutation as well as values between 0 and 1 from a uniform distribution. The xoshiro128++ is a 32-bit generator. 32-bit generators are smaller and more compact than 64-bit generators but also will work on older, less sophisticated systems. The decision to use the 32-bit generator, rather than 64-bit, was to ensure that no user would be left behind. Despite being a smaller generator, the xoshiro128++ claims to pass all known tests for PRNG (including tests where the Mersenne-Twister and other algorithms [fail](https://prng.di.unimi.it/#shootout)). Besides having higher statistical quality, the xoshiro128++ is fast.
+The [xoshiro256++](https://prng.di.unimi.it/) (Blackman & Vigna, 2021) algorithm is the workhorse of random number generation in {EGAnet}. The algorithm is used to generate random integers for seed setting and permutation as well as values between 0 and 1 from a uniform distribution. The xoshiro256++ is a robust generator with claims to pass all known tests for PRNG (including tests where the Mersenne-Twister and other algorithms [fail](https://prng.di.unimi.it/#shootout)). Besides having robust statistical quality, the xoshiro256++ is fast.
 
-To show the speed, {microbenchmark} was used with `500` iterations in `"block"` order meaning all iterations of one method are performed before the other. xoshiro128++ was compared against `sample.int` (a faster version of `sample`). xoshiro128++ went first (given a "cold" start). These settings are intended to represent the default usage in `bootEGA` (defaults to 500 iterations). Here's the comparison:
+To show the speed, {microbenchmark} was used with `500` iterations in `"block"` order meaning all iterations of one method are performed before the other. xoshiro256++ was compared against `sample` and `sample.int` (a simpler, stricter version of `sample`). xoshiro256++ went first (given a "cold" start). These settings are intended to represent the default usage in `bootEGA` (defaults to 500 iterations). Here's the comparison:
 
 _N_ = 10
 ```
 Unit: microseconds
-         expr min  lq   mean median  uq  max neval cld
- xoshiro128++ 1.3 1.4 1.6852    1.5 1.6 16.1   500  a 
-   sample.int 2.8 3.1 3.5050    3.3 3.5 23.5   500   b
+         expr min  lq   mean median   uq  max neval cld
+ xoshiro256++ 1.2 1.3 1.4052    1.3 1.40 14.4   500 a  
+       sample 4.2 4.5 5.0466    4.6 4.90 24.3   500  b 
+   sample.int 3.2 3.5 3.7600    3.6 3.85 15.8   500   c
 ```
 
 _N_ = 100
 ```
 Unit: microseconds
          expr min  lq   mean median  uq  max neval cld
- xoshiro128++ 2.9 3.0 3.2410    3.1 3.2 18.3   500  a 
-   sample.int 6.7 7.3 7.8774    7.5 7.8 25.4   500   b
+ xoshiro256++ 2.7 2.8 2.9232    2.8 2.9 18.3   500 a  
+       sample 8.6 9.1 9.8470    9.4 9.7 29.8   500  b 
+   sample.int 7.4 7.8 8.2610    8.1 8.4 26.8   500   c
 ```
 
 _N_ = 1000
 ```
 Unit: microseconds
          expr  min   lq    mean median   uq   max neval cld
- xoshiro128++ 16.5 16.9 17.7804   17.0 17.4  36.2   500  a 
-   sample.int 44.8 46.2 48.2780   46.9 48.0 108.0   500   b
-```
-
-_N_ = 10000
-```
-Unit: microseconds
-         expr   min     lq     mean median    uq    max neval cld
- xoshiro128++ 155.7 160.25 163.8432  162.7 165.7  190.7   500  a 
-   sample.int 448.1 462.40 481.4804  468.0 473.6 6041.5   500   b
-```
-
-Focusing on the median values, the pattern becomes clear: xoshiro128++ is about 2-3x faster than base R's `sample.int`. The gap between the two appears to widen as _N_ becomes larger.
-
-xoshiro128++ is used to permutate with and without replacement, mirroring the function of `sample`. It is also used to generate random seeds, which will be covered in the [Reproduciblity](#reproducibility) section as well as random values from a uniform distribution bound between 0 and 1. This latter faculty is used as the basis to generate random normal values.
-
-### Ziggurat
-
-The Ziggurat method (Marsaglia & Tsang, 2000) is a fast and robust method for generating random normal data. Dirk Eddelbuettel has a fantastic write-up on the approach and his C++ implementation [here](https://cran.r-project.org/web/packages/RcppZiggurat/vignettes/RcppZiggurat.pdf), so details are not provided here. As a brief summary of the algorithm, the method uses rectangles and trapezoids under a standard normal distribution to generate normal values from uniform values. A major difference between the original implementation (both by the original authors, Marsaglia & Tsang, and Eddelbuettel) and the implementation in {EGAnet} is that the xoshiro128++ is used to generate uniform values rather than the KISS generator. As Eddelbuettel writes, a number of different generators have been used with the Ziggurat method (including the Mersenne-Twister). By using xoshiro128++, {EGAnet} ensures the statistical quality of the random uniform values are built into the Ziggurat method. The benefits also extend to its speed. 
-
-The same benchmark comparison for the xoshiro128++ was performed for generating random normal data with the Ziggurat method. A comparison was performed between {EGAnet}'s Ziggurat, {RcppZiggurat}, and `rnorm`. Here's the comparison:
-
-_N_ = 10
-```
-Unit: nanoseconds
-         expr  min   lq   mean median   uq   max neval cld
-       EGAnet 1200 1400 1503.0   1400 1550 14400   500 a  
- RcppZiggurat  900 1000 1192.0   1100 1200 20100   500  b 
-        rnorm 1000 1200 1357.2   1250 1400  8100   500   c
-```
-
-_N_ = 100
-```
-Unit: microseconds
-         expr min  lq   mean median  uq  max neval cld
-       EGAnet 1.6 1.9 2.1280    2.0 2.1 26.6   500 a  
- RcppZiggurat 1.2 1.5 1.7160    1.6 1.7 12.6   500  b 
-        rnorm 3.7 4.0 4.5078    4.2 4.5 22.5   500   c
-```
-
-_N_ = 1000
-```
-Unit: microseconds
-         expr  min   lq    mean median   uq  max neval cld
-       EGAnet  6.2  6.9  7.5046    7.2  7.5 24.9   500 a  
- RcppZiggurat  5.1  6.0  6.6236    6.2  6.6 25.1   500  b 
-        rnorm 33.2 34.4 35.8978   34.9 35.9 61.6   500   c
+ xoshiro256++ 16.8 16.9 17.3978   17.0 17.3  37.6   500 a  
+       sample 49.4 51.1 54.1260   51.7 52.6 138.8   500  b 
+   sample.int 44.9 46.4 50.0058   47.0 47.8 123.8   500   c
 ```
 
 _N_ = 10000
 ```
 Unit: microseconds
          expr   min    lq     mean median     uq    max neval cld
-       EGAnet  53.3  67.9  80.2152  69.60  72.90 4536.8   500  a 
- RcppZiggurat  47.6  64.3  67.3442  65.60  68.25  116.8   500  a 
-        rnorm 317.9 337.4 353.4864 339.45 345.50 4916.0   500   b
+ xoshiro256++ 151.5 151.6 156.0608 154.90 155.55  293.6   500 a  
+       sample 464.6 489.7 504.5804 497.05 503.75 5208.6   500  b 
+   sample.int 436.0 461.8 477.4690 466.65 473.65 5218.8   500   c
 ```
 
-Again, focusing on the median values, {EGAnet}'s implementation starts out the slowest when generating only 10 values. After, {EGAnet}'s Ziggurat keeps pace with {RcppZiggurat}'s implementation. The gap starts to widen as _N_ becomes greater than 1000000 with {RcppZiggurat}'s median 5.54 milliseconds and {EGAnet}'s median 6.18 milliseconds. In practice, the difference between {EGAnet} and {RcppZiggurat} will be negligible.
+Focusing on the median values, the pattern becomes clear: xoshiro256++ is 2-3x faster than base R's `sample` and `sample.int`. The gap continues to widen as _N_ becomes larger.
+
+xoshiro256++ is used to permutate with and without replacement, mirroring the function of `sample`, in {EGAnet}. It is also used to generate random seeds, which will be covered in the [Reproduciblity](#reproducibility) section as well as random values from a uniform distribution bound between 0 and 1. This latter faculty is used as the basis to generate random normal values.
+
+### Ziggurat
+
+The Ziggurat method (Marsaglia & Tsang, 2000) is a fast and robust method for generating random normal data. Dirk Eddelbuettel has a fantastic write-up on the approach and his C++ implementation [here](https://cran.r-project.org/web/packages/RcppZiggurat/vignettes/RcppZiggurat.pdf), so details are not provided here. As a brief summary of the algorithm, the method uses rectangles and trapezoids under a standard normal distribution to generate normal values from uniform values. A major difference between the original implementation (both by the original authors, Marsaglia & Tsang, and Eddelbuettel) and the implementation in {EGAnet} is that the xoshiro128++ is used to generate uniform values rather than the KISS generator. As Eddelbuettel writes, a number of different generators have been used with the Ziggurat method (including the Mersenne-Twister). By using xoshiro256++, {EGAnet} ensures the statistical quality of the random uniform values are built into the Ziggurat method. The benefits also extend to its speed. 
+
+The same benchmark comparison for the xoshiro256++ was performed for generating random normal data with the Ziggurat method. A comparison was performed between {EGAnet}'s Ziggurat, {RcppZiggurat}, and `rnorm`. Here's the comparison:
+
+_N_ = 10
+```
+Unit: nanoseconds
+         expr  min   lq   mean median   uq   max neval cld
+       EGAnet 1100 1200 1343.4   1300 1400 14800   500 a  
+ RcppZiggurat  800  900 1069.8   1000 1100 15000   500  b 
+        rnorm  900 1100 1219.0   1100 1250  7400   500   c
+```
+
+_N_ = 100
+```
+Unit: microseconds
+         expr min  lq   mean median  uq  max neval cld
+       EGAnet 1.6 1.8 2.1080    1.9 2.0 18.2   500 a  
+ RcppZiggurat 1.2 1.4 1.6778    1.5 1.7 15.5   500  b 
+        rnorm 3.6 4.0 4.6640    4.2 4.5 36.4   500   c
+```
+
+_N_ = 1000
+```
+Unit: microseconds
+         expr  min   lq    mean median   uq  max neval cld
+       EGAnet  6.0  6.6  6.9604    6.8  7.1 27.2   500 a  
+ RcppZiggurat  5.1  5.7  6.4838    5.9  6.2 28.7   500  b 
+        rnorm 32.4 33.4 34.5628   33.8 34.3 72.8   500   c
+```
+
+_N_ = 10000
+```
+Unit: microseconds
+         expr   min     lq     mean median     uq    max neval cld
+       EGAnet  54.6  67.95  73.3426   69.2  71.80  125.1   500  a 
+ RcppZiggurat  45.8  65.10  79.5282   66.2  68.25 5138.7   500  a 
+        rnorm 318.3 338.10 353.6608  340.5 344.70 4911.3   500   b
+```
+
+Again, focusing on the median values, {EGAnet}'s implementation starts out the slowest when generating only 10 values. After, {EGAnet}'s Ziggurat keeps pace with {RcppZiggurat}'s implementation. The gap starts to widen as _N_ becomes greater than 1000000 with {RcppZiggurat}'s median 5.47 milliseconds and {EGAnet}'s median 6.24 milliseconds. In practice, the speed difference between {EGAnet} and {RcppZiggurat} will be negligible.
 
 ## Reproducibility
 
