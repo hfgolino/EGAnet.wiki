@@ -19,40 +19,40 @@ To show the speed, {microbenchmark} was used with `500` iterations in `"block"` 
 _N_ = 10
 ```
 Unit: microseconds
-         expr min  lq   mean median   uq  max neval cld
- xoshiro256++ 1.2 1.3 1.4052    1.3 1.40 14.4   500 a  
-       sample 4.2 4.5 5.0466    4.6 4.90 24.3   500  b 
-   sample.int 3.2 3.5 3.7600    3.6 3.85 15.8   500   c
+         expr min  lq   mean median  uq  max neval cld
+ xoshiro256++ 1.8 1.9 2.1176    2.0 2.2 14.5   500 a  
+       sample 4.2 4.5 4.8364    4.6 4.9 20.7   500  b 
+   sample.int 4.0 4.2 4.6062    4.4 4.7 21.4   500   c
 ```
 
 _N_ = 100
 ```
 Unit: microseconds
          expr min  lq   mean median  uq  max neval cld
- xoshiro256++ 2.7 2.8 2.9232    2.8 2.9 18.3   500 a  
-       sample 8.6 9.1 9.8470    9.4 9.7 29.8   500  b 
-   sample.int 7.4 7.8 8.2610    8.1 8.4 26.8   500   c
+ xoshiro256++ 3.6 3.8 4.1260    3.9 4.1 22.1   500 a  
+       sample 8.0 8.7 9.3386    9.0 9.4 30.5   500  b 
+   sample.int 7.6 8.2 8.6544    8.5 8.9 19.0   500   c
 ```
 
 _N_ = 1000
 ```
 Unit: microseconds
-         expr  min   lq    mean median   uq   max neval cld
- xoshiro256++ 16.8 16.9 17.3978   17.0 17.3  37.6   500 a  
-       sample 49.4 51.1 54.1260   51.7 52.6 138.8   500  b 
-   sample.int 44.9 46.4 50.0058   47.0 47.8 123.8   500   c
+         expr  min   lq    mean median    uq   max neval cld
+ xoshiro256++ 21.0 21.9 27.0646   22.4 23.50 173.9   500 a  
+       sample 47.7 50.0 54.1762   50.9 51.95 128.0   500  b 
+   sample.int 44.8 46.3 49.8168   47.0 47.80 145.7   500   c
 ```
 
 _N_ = 10000
 ```
 Unit: microseconds
          expr   min    lq     mean median     uq    max neval cld
- xoshiro256++ 151.5 151.6 156.0608 154.90 155.55  293.6   500 a  
-       sample 464.6 489.7 504.5804 497.05 503.75 5208.6   500  b 
-   sample.int 436.0 461.8 477.4690 466.65 473.65 5218.8   500   c
+ xoshiro256++ 194.9 221.5 236.4742  224.2 228.55 4947.6   500 a  
+       sample 468.8 496.8 521.2278  499.5 504.10 4988.6   500  b 
+   sample.int 439.6 462.4 479.5002  465.6 472.70 5040.2   500   c
 ```
 
-Focusing on the median values, the pattern becomes clear: xoshiro256++ is 2-3x faster than base R's `sample` and `sample.int`. The gap continues to widen as _N_ becomes larger.
+Focusing on the median values, the pattern becomes clear: xoshiro256++ is 2x faster than base R's `sample` and `sample.int`.
 
 ### Ziggurat
 
