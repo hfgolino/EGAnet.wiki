@@ -2,17 +2,17 @@
 
 Random number generation is [important](https://quantumbase.com/sse/background/) and some methods are better than others. In {EGAnet}, there are two common cases where random number generation is used: bootstrap (e.g., `bootEGA`) and permutation (e.g., `invariance`). The most common approaches for R packages and R users alike is to use `sample` for permutation and bootstrap with replacement and `rnorm` for parametric (normal) bootstrap.
 
-Under the hood, these functions use a random number generator to obtain their values. By default, R uses the Mersenne-Twister, a well-known and widely used pseudorandom number generator (PRNG). There are good reasons why R and other software programs use the Mersenne-Twister: it's fast, it has a long period (meaning it will be a long time before it repeats itself), and most other software use it. There are, however, many known limitations of the Mersenne-Twister. R offers better alternatives (see `?RNGkind`) but these must be manually set (and with the consequence of resetting the state!). A quick [search](https://www.google.com/search?q=limitations+of+mersenne+twister) or question to ChatGPT can provide some insight.
+Under the hood, these functions use a random number generator to obtain their values. By default, R uses the Mersenne-Twister, a well-known and widely used pseudorandom number generator (PRNG). There are good reasons why R and other software programs use the Mersenne-Twister: it's fast, it has a long period (meaning it will be a long time before it repeats itself), and most other software use it. There are, however, many known limitations of the Mersenne-Twister. A quick [search](https://www.google.com/search?q=limitations+of+mersenne+twister) or question to ChatGPT can provide some insight. R offers a few better alternatives (see `?RNGkind`) but these must be manually set (and with the consequence of resetting the state!). 
 
 Before getting into how {EGAnet} can make PRNG "reproducible", it's useful to know how {EGAnet} generates pseudorandom numbers (or not and skip ahead to the [Reproducibility](#reproducibility) section).
 
 ## PRNG in {EGAnet}
 
-The use of alternative PRNG for {EGAnet} was based on three goals: (1) PRNG results should be reproducible without affecting R's PRNG, (2) statistical quality, and (3) speed. The algorithms used in {EGAnet} are open-source and available in C. With the PRNG performed in C, all seeds set in C will not affect seeds set in R. This feature is valuable because it allows scripts with {EGAnet} functions that set seeds to not interrupt the seed you've already set.
+The use of alternative PRNG for {EGAnet} was based on three goals: (1) PRNG results should be reproducible without affecting R's PRNG, (2) statistical quality, and (3) speed. The algorithms used in {EGAnet} are open-source and available in C. With the PRNG performed in C, all seeds set in C will not affect seeds set in R. This feature is valuable because it allows scripts with {EGAnet} PRNG functions to not interrupt the seed you've already set.
 
 ### xoshiro256++
 
-The [xoshiro256++](https://prng.di.unimi.it/) (Blackman & Vigna, 2021) algorithm is the workhorse of random number generation in {EGAnet}. The algorithm is used to generate random integers for seed setting and permutation as well as values between 0 and 1 from a uniform distribution. The xoshiro256++ is a robust generator with claims to pass all known tests for PRNG (including tests where the Mersenne-Twister and other algorithms [fail](https://prng.di.unimi.it/#shootout)). Besides having robust statistical quality, the xoshiro256++ is fast.
+The xoshiro256++ ([Blackman & Vigna, 2021](https://doi.org/10.1145/3460772)) algorithm is _the_ PRNG in {EGAnet}. The algorithm is used wherever random numbers are generated: permutation, pre-generating seeds (see [Reproducibility](#reproducibility)), bootstrap with resampling, and generating uniform values between 0 and 1 that are used in random normal generation. The xoshiro256++ is a robust generator with its creators claiming (and [verifying](https://doi.org/10.1145/3460772)) that it passes all known tests for PRNG (including tests where the Mersenne-Twister and other algorithms [fail](https://prng.di.unimi.it/#shootout)). Besides having robust statistical quality, the xoshiro256++ is fast.
 
 To show the speed, {microbenchmark} was used with `500` iterations in `"block"` order meaning all iterations of one method are performed before the other. xoshiro256++ was compared against `sample` and `sample.int` (a simpler, stricter version of `sample`). xoshiro256++ went first (given a "cold" start). These settings are intended to represent the default usage in `bootEGA` (defaults to 500 iterations). Here's the comparison:
 
@@ -54,13 +54,11 @@ Unit: microseconds
 
 Focusing on the median values, the pattern becomes clear: xoshiro256++ is 2-3x faster than base R's `sample` and `sample.int`. The gap continues to widen as _N_ becomes larger.
 
-xoshiro256++ is used to permutate with and without replacement, mirroring the function of `sample`, in {EGAnet}. It is also used to generate random seeds, which will be covered in the [Reproduciblity](#reproducibility) section as well as random values from a uniform distribution bound between 0 and 1. This latter faculty is used as the basis to generate random normal values.
-
 ### Ziggurat
 
-The Ziggurat method (Marsaglia & Tsang, 2000) is a fast and robust method for generating random normal data. Dirk Eddelbuettel has a fantastic write-up on the approach and his C++ implementation [here](https://cran.r-project.org/web/packages/RcppZiggurat/vignettes/RcppZiggurat.pdf), so details are not provided here. As a brief summary of the algorithm, the method uses rectangles and trapezoids under a standard normal distribution to generate normal values from uniform values. A major difference between the original implementation (both by the original authors, Marsaglia & Tsang, and Eddelbuettel) and the implementation in {EGAnet} is that the xoshiro128++ is used to generate uniform values rather than the KISS generator. As Eddelbuettel writes, a number of different generators have been used with the Ziggurat method (including the Mersenne-Twister). By using xoshiro256++, {EGAnet} ensures the statistical quality of the random uniform values are built into the Ziggurat method. The benefits also extend to its speed. 
+The Ziggurat method ([Marsaglia & Tsang, 2000](https://doi.org/10.18637/jss.v005.i08)) is a fast and robust method for generating random normal data ([Thomas et al., 2007](https://doi.org/10.1145/1287620.1287622)). Dirk Eddelbuettel has a fantastic write-up on the approach and his C++ implementation {[RcppZiggurat](https://cran.r-project.org/web/packages/RcppZiggurat/vignettes/RcppZiggurat.pdf)}, so details are not provided here. A major difference between the original and {RcppZiggurat}'s implementation and the implementation in {EGAnet} is that the xoshiro256++ is used to generate random uniform values. As Eddelbuettel compares in his write-up, a number of different generators can be used with the Ziggurat method (including the Mersenne-Twister). By using xoshiro256++, the robust statistical quality of the random uniform values are built into the Ziggurat method. The speed benefits of the xoshiro256++ also apply. 
 
-The same benchmark comparison for the xoshiro256++ was performed for generating random normal data with the Ziggurat method. A comparison was performed between {EGAnet}'s Ziggurat, {RcppZiggurat}, and `rnorm`. Here's the comparison:
+The same benchmark comparison for the xoshiro256++ and the `sample` functions was performed for generating random normal data with the Ziggurat method. A comparison was performed between {EGAnet}'s Ziggurat, {RcppZiggurat}'s `zrnorm`, and base R's `rnorm`. Here's the comparison:
 
 _N_ = 10
 ```
@@ -98,15 +96,15 @@ Unit: microseconds
         rnorm 320.5 339.40 362.7910  344.6 353.0 7259.8   500   b
 ```
 
-Again, focusing on the median values, {EGAnet}'s implementation starts out the slowest when generating only 10 values. After, {EGAnet}'s Ziggurat keeps pace with {RcppZiggurat}'s implementation. The gap starts to widen as _N_ becomes greater than 1000000 with {RcppZiggurat}'s median 5.44 milliseconds and {EGAnet}'s median 6.38 milliseconds. In practice, the speed difference between {EGAnet} and {RcppZiggurat} will be negligible.
+Again, focusing on the median values, {EGAnet}'s implementation starts out the slowest when generating only 10 values. As _N_ increases, {EGAnet}'s Ziggurat keeps pace with {RcppZiggurat}'s implementation, outpacing `rnorm` by a magnitudes between 2-5x times faster. The gap between {RcppZiggurat} and {EGAnet} starts to widen as _N_ becomes greater than 1000000 (median = 5.44 and 6.38 milliseconds, respectively). In practice, the speed difference between them would hardly be noticeable.
 
 ## Reproducibility
 
-Reproducibility is fundamental to scientific research _yet_ reproducibility is the opposite of randomness. The idea of generating random numbers that are reproducible is an oxymoron. Nevertheless, reproducing results that require randomness (e.g., bootstrap, permutation) are necessary. {EGAnet} tackles this problem in two different ways: (1) generating seeds using PRNG in C and (2) `store_state()` and `restore_state()`.
+Reproducibility is fundamental to the integrity of scientific research _yet_ reproducibility is the opposite of randomness. Generating reproducible random numbers is an oxymoron. Nevertheless, reproducing results that require randomness (e.g., bootstrap, permutation) are necessary. {EGAnet} tackles this problem in two different ways: (1) pre-generating seeds using PRNG in C and (2) `store_state()` and `restore_state()`.
 
-In the first way, generating integer seeds in C using xoshiro128++ does not rely on R's seed system (avoiding conflicts) and ensures quality seeds (based on quality (pseudo)random integer generation). By pre-computing _n_ seeds based on a single seed based from a function (e.g., `seed = 1234`) in {EGAnet}, the resulting seeds will always be the same. The seeds are also expected to be independent (due to the PRNG) and are therefore less likely to overlap (causing issues when using parallelization).
+In the first way, generating integer seeds in C using xoshiro256++ does not rely on R's seeds (avoiding any potential for conflicts). By pre-generating _n_ seeds based on a single seed based from a function (e.g., `seed = 1234`) in {EGAnet}, the resulting seeds will always be the same. The seeds are also expected to be independent (due to the PRNG) and are therefore less likely to overlap (avoiding threading issues when using parallelization).
 
-In the second way, the internal functions `store_state()` and `restore_state()` will obtain the current state of R's PRNG at the very start of a function where any PRNG will be used and restore at the very end, respectively. This strategy may be enough to avoid needing C for PRNG but see points [above](#prng-in-eganet) about using alternative PRNG algorithms in the first place.
+In the second way, involves the internal functions `store_state()` and `restore_state()`, which obtain the current state of R's PRNG at the very start of a function where any PRNG will be used and restore the state at the very end, respectively. This strategy alone is enough ensure consistent results before and after PRNG in {EGAnet} but further allows seeds to be set in C with alternative PRNG.
 
 To see this reproducibility in action, here's a minimal example in R:
 
@@ -125,7 +123,7 @@ To see this reproducibility in action, here's a minimal example in R:
 [6] 0.4976992 0.7176185 0.9919061 0.3800352 0.7774452
 ```
 
-For {EGANet} to be reproducible and not effect the current stream of PRNG, we would want to see two things: (1) the exact same values from running `runif(10)` twice where running `runif(10)` before a PRNG {EGAnet} function and then again and (2) the exact same values from running a PRNG {EGAnet} function before and after setting a seed in the function. Here's the result:
+For your scripts and {EGAnet} to be reproducible, there are two things we need to see two things: (1) the exact same values from running `runif(10)` twice where running `runif(10)` before a PRNG {EGAnet} function and then again after is the same as if running it twice in a row without running {EGAnet} PRNG (i.e., picking right up where it left off) and (2) the exact same values from running a PRNG {EGAnet} function before and after running a PRNG R function like `runif(10)`. Here's the result:
 
 ```
 # Load {EGAnet}
@@ -155,7 +153,7 @@ EGA Type: EGA
 Bootstrap Samples: 500 (Parametric)
                                    
                 1     2     3     4
-Frequency:  0.014 0.626 0.324 0.036
+Frequency:  0.024 0.642 0.302 0.032
 
 Median dimensions: 2 [0.86, 3.14] 95% CI
 
@@ -180,7 +178,7 @@ EGA Type: EGA
 Bootstrap Samples: 500 (Parametric)
                                    
                 1     2     3     4
-Frequency:  0.014 0.626 0.324 0.036
+Frequency:  0.024 0.642 0.302 0.032
 
 Median dimensions: 2 [0.86, 3.14] 95% CI
 ```
@@ -189,7 +187,7 @@ The results of `runif` interspersed with `bootEGA` were fully reproduced (and th
 
 ## Random Results
 
-Random results are achieved by setting `seed = NULL`. A message will pop-up letting you know that the results will not be reproducible, so be sure to save your data before leaving R/RStudio. When setting `seed = NULL` in {EGAnet} PRNG functions, _n_ seeds will still be pre-computed but rather than using a defined seed, the seed will be set based on your computer's clock time in _nanoseconds_ from the date January $1^{\text{st}}$, 1970 [UT](https://en.wikipedia.org/wiki/Universal_Time). Unless you can pinpoint the exact _nanosecond_ (i.e., 0.000000001 second) when the computer grabbed your clock time, you're unlikely to ever fetch that exact seed again. Although results from the PRNG are never _truly_ random, the results you'll get will certainly be hard to reproduce.
+Random results in PRNG functions in {EGAnet} are achieved by setting `seed = NULL`. A message will pop-up letting you know that the results will not be reproducible, so be sure to save your data before leaving R/RStudio. When setting `seed = NULL`, _n_ seeds will be pre-generated but rather than using a defined seed, the seed will be set based on your computer's clock time in _nanoseconds_ from the date January $1^{\text{st}}$, 1970 [UT](https://en.wikipedia.org/wiki/Universal_Time). This strategy means that unless you can pinpoint the exact _nanosecond_ (i.e., 0.000000001 second) when the computer grabbed your clock time, you're unlikely to ever fetch that exact seed (and results!) again. Although PRNG are never _truly_ random (but see [_true_ RNG](https://random.org)), the results you'll get will certainly be hard to reproduce.
 
 ## Louvain Reproducibility
 
@@ -218,9 +216,9 @@ EGA Type: EGA
 Bootstrap Samples: 500 (Parametric)
                                    
                 1     2     3     4
-Frequency:  0.012 0.626 0.326 0.036
+Frequency:  0.006 0.646 0.314 0.034
 
-Median dimensions: 2 [0.87, 3.13] 95% CI
+Median dimensions: 2 [0.9, 3.1] 95% CI
 
 # Perform `bootEGA` and set seed to `1234` (again)
 > boot <- bootEGA(wmt2[,7:24], seed = 1234)
@@ -238,20 +236,22 @@ EGA Type: EGA
 Bootstrap Samples: 500 (Parametric)
                                    
                 1     2     3     4
-Frequency:  0.012 0.628 0.324 0.036
+Frequency:  0.004 0.646 0.316 0.034
 
-Median dimensions: 2 [0.87, 3.13] 95% CI
+Median dimensions: 2 [0.9, 3.1] 95% CI
 ```
 
-Notice that the results are very similar but they are not _exactly_ the same. The data that were generated in `bootEGA` are _exactly_ the same but the shuffles performed by the Louvain algorithm were not. Your mileage may vary with how stable your data are (fortunately, `itemStability` is there to help you out with that).
+Notice that the results are very similar but they are not _exactly_ the same (frequencies for `1` and `3` are slightly different). The data that were generated in `bootEGA` _are_ exactly the same but the shuffles performed by the Louvain algorithm in {igraph} were not. The similarity in results may vary with how stable your data are (`itemStability` can help you gauge that).
 
 ## References
 Blackman, D., & Vigna, S. (2021). Scrambled linear pseudorandom number generators. _ACM Transactions on Mathematical Software (TOMS)_, _47_(4), 1-32. https://doi.org/10.1145/3460772
 
 Marsaglia, G., & Tsang, W. W. (2000). The ziggurat method for generating random variables. _Journal of Statistical Software_, _5_, 1-7. https://doi.org/10.18637/jss.v005.i08
 
+Thomas, D. B., Luk, W., Leong, P. H., & Villasenor, J. D. (2007). Gaussian random number generators. _ACM Computing Surveys_ (CSUR), _39_(4), 11-es. [https://doi.org/10.1145/1287620.1287622](https://doi.org/10.1145/1287620.1287622)
+
 ## Source Code
 
-[xoshiro128++](https://prng.di.unimi.it/xoshiro128plusplus.c)
+[xoshiro256++](https://prng.di.unimi.it/xoshiro256plusplus.c)
 
 [Ziggurat](https://people.sc.fsu.edu/~jburkardt/c_src/ziggurat/ziggurat.html)
