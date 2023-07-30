@@ -20,36 +20,36 @@ _N_ = 10
 ```
 Unit: microseconds
          expr min  lq   mean median  uq  max neval cld
- xoshiro256++ 1.8 1.9 2.1176    2.0 2.2 14.5   500 a  
-       sample 4.2 4.5 4.8364    4.6 4.9 20.7   500  b 
-   sample.int 4.0 4.2 4.6062    4.4 4.7 21.4   500   c
+ xoshiro256++ 1.9 2.0 2.2252    2.1 2.3 19.3   500 a  
+       sample 4.2 4.5 4.8908    4.7 4.9 24.0   500  b 
+   sample.int 4.0 4.3 4.5910    4.4 4.7 15.6   500   c
 ```
 
 _N_ = 100
 ```
 Unit: microseconds
-         expr min  lq   mean median  uq  max neval cld
- xoshiro256++ 3.6 3.8 4.1260    3.9 4.1 22.1   500 a  
-       sample 8.0 8.7 9.3386    9.0 9.4 30.5   500  b 
-   sample.int 7.6 8.2 8.6544    8.5 8.9 19.0   500   c
+         expr min  lq   mean median   uq  max neval cld
+ xoshiro256++ 3.7 3.9 4.4188    4.0 4.20 21.7   500 a  
+       sample 8.0 8.8 9.3612    9.1 9.40 27.5   500  b 
+   sample.int 7.7 8.2 8.7588    8.4 8.75 30.4   500   c
 ```
 
 _N_ = 1000
 ```
 Unit: microseconds
-         expr  min   lq    mean median    uq   max neval cld
- xoshiro256++ 21.0 21.9 27.0646   22.4 23.50 173.9   500 a  
-       sample 47.7 50.0 54.1762   50.9 51.95 128.0   500  b 
-   sample.int 44.8 46.3 49.8168   47.0 47.80 145.7   500   c
+         expr  min   lq    mean median   uq   max neval cld
+ xoshiro256++ 21.3 22.0 25.2782   22.4 22.9  99.0   500 a  
+       sample 48.7 50.2 54.1798   50.9 51.7 121.3   500  b 
+   sample.int 45.5 47.0 50.4094   47.6 48.4 117.2   500   c
 ```
 
 _N_ = 10000
 ```
 Unit: microseconds
-         expr   min    lq     mean median     uq    max neval cld
- xoshiro256++ 194.9 221.5 236.4742  224.2 228.55 4947.6   500 a  
-       sample 468.8 496.8 521.2278  499.5 504.10 4988.6   500  b 
-   sample.int 439.6 462.4 479.5002  465.6 472.70 5040.2   500   c
+         expr   min     lq     mean median     uq    max neval cld
+ xoshiro256++ 197.9 225.80 245.8802  229.8 237.25 5204.8   500 a  
+       sample 470.9 502.90 531.4490  508.1 517.10 5106.3   500  b 
+   sample.int 446.6 470.25 486.4594  473.7 480.40 5160.2   500   c
 ```
 
 Focusing on the median values, the pattern becomes clear: xoshiro256++ is 2x faster than base R's `sample` and `sample.int`.
