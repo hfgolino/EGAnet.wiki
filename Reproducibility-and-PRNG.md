@@ -12,7 +12,7 @@ The use of alternative PRNG for {EGAnet} was based on three goals: (1) PRNG resu
 
 ### xoshiro256++
 
-The xoshiro256++ ([Blackman & Vigna, 2021](https://doi.org/10.1145/3460772)) algorithm is _the_ PRNG in {EGAnet}. The algorithm is used wherever random numbers are generated: permutation, pre-generating seeds (see [Reproducibility](#reproducibility)), bootstrap with resampling, and generating uniform values between 0 and 1 that are used in random normal generation. The xoshiro256++ is a robust generator with its creators claiming (and [verifying](https://doi.org/10.1145/3460772)) that it passes all known tests for PRNG (including tests where the Mersenne-Twister and other algorithms [fail](https://prng.di.unimi.it/#shootout)). Besides having robust statistical quality, the xoshiro256++ is fast.
+The xoshiro256++ ([Blackman & Vigna, 2021](https://doi.org/10.1145/3460772)) algorithm is _the_ PRNG in {EGAnet}. The algorithm is used wherever random numbers are generated: permutation, pre-generating seeds (see [Reproducibility](#reproducibility)), bootstrap with resampling, and generating uniform values between 0 and 1 that are used in random normal generation. The xoshiro256++ is a robust generator with its creators claiming (and [verifying](https://doi.org/10.1145/3460772) but see [repeat flaws](https://www.pcg-random.org/posts/xoshiro-repeat-flaws.html)<sup>[1](#footnote1), [2](#footnote2)</sup>) that it passes all known tests for PRNG (including tests where the Mersenne-Twister and other algorithms [fail](https://prng.di.unimi.it/#shootout)). Besides having robust statistical quality, the xoshiro256++ is fast.
 
 To show the speed, {microbenchmark} was used with `500` iterations in `"block"` order meaning all iterations of one method are performed before the other. xoshiro256++ was compared against `sample` and `sample.int` (a simpler, stricter version of `sample`). xoshiro256++ went first (given a "cold" start). These settings are intended to represent the default usage in `bootEGA` (defaults to 500 iterations). Here's the comparison:
 
@@ -257,3 +257,9 @@ Thomas, D. B., Luk, W., Leong, P. H., & Villasenor, J. D. (2007). Gaussian rando
 [xoshiro256++](https://prng.di.unimi.it/xoshiro256plusplus.c)
 
 [Ziggurat](https://people.sc.fsu.edu/~jburkardt/c_src/ziggurat/ziggurat.html)
+
+***
+
+<a name="footnote1"><sup>1</sup></a> It's worth noting that when running [this program](https://gist.github.com/imneme/b706137e8da12d71f4dc376611750849) over xoshiro256++, the issue of repeats is present; however, with the recommended Splitmix64 generator for seed setting, this issue _appears_ to go away. {EGAnet} implements xoshiro256++ with the Splitmix64 alteration. 
+
+<a name="footnote2"><sup>2</sup></a> There is some contention in the contemporary PRNG space. The [PCG](https://www.pcg-random.org/index.html) and [xo(ro)shiro](https://prng.di.unimi.it/) families of PRNG are two recent developments that are considered higher quality PRNG. Despite the tension that exists, choosing one of these developments is a general improvement over most standard PRNGs. The choice to use xoshiro256++ came down to speed and ease of implementation and integration within {EGAnet} and the Ziggurat method.
