@@ -8,7 +8,7 @@ The {ragg} package offers fast, clean, and beautiful plots. Since {ragg} is avai
 > install.packages("ragg")
 ```
 
-If {ragg} doesn't install successfully, then you might need to set up R with some toolchains (see {EGAnet}'s [Installation](https://github.com/hfgolino/EGAnet/wiki/Installation) page).
+If {ragg} doesn't install successfully, then you might need to set up R with some toolchains (see {EGAnet}'s [Toolchain Installation](https://github.com/hfgolino/EGAnet/wiki/Toolchain-Installation) page).
 
 Once {ragg} is installed, there's a bit more to do. You'll need to switch RStudio's graphics backend to {ragg}.
 
