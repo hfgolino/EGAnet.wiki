@@ -1,4 +1,4 @@
-# {EGAnet} Wikis
+# {EGAnet} 2.0.0
 
 ### [Home](https://github.com/hfgolino/EGAnet/wiki)
 
