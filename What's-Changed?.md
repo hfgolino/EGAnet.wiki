@@ -83,7 +83,7 @@ Plots? Well, there's not enough space here, so they have their own [Wiki](https:
 
 ### More Reproducible
 
-{EGAnet} uses its own pseudorandom number generation in C instead of R. This change avoids potential conflicts with the `seed` you set a the beginning of your script and the `seed` you set in an {EGAnet} PRNG function. 
+{EGAnet} uses its own pseudorandom number generation (PRNG) in C instead of R. This change avoids potential conflicts with the `seed` you set at the beginning of your script and the `seed` you set in an {EGAnet} PRNG function. 
 
 In short, your results can be replicated, time and time again.
 
