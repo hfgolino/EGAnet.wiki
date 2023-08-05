@@ -25,7 +25,7 @@ Unit: milliseconds
      psych 2618.9757 2723.61740 2870.41325 2853.15195 2985.49835 3548.5550   100   c
 ```
 
-{EGAnet}'s `auto.correlate` median time was on par with {Turobfuns}'s `PolychoricRM`. It's worth noting that `auto.correlate` includes several checks to compute Pearson's correlations for continuous data and polyserial correlations for continuous with ordinal data similar to {qgraph}'s `cor_auto`; however, {EGAnet}'s `auto.correlate` is _6x faster_. Compared to {psych}'s `polychoric`, `auto.correlate` is _36x faster_.
+{EGAnet}'s `auto.correlate` median time was on par with {Turobfuns}'s `PolychoricRM`. `auto.correlate` includes several checks to compute Pearson's correlations for continuous data and polyserial correlations for continuous with ordinal data similar to {qgraph}'s `cor_auto`; however, {EGAnet}'s `auto.correlate` is _6x faster_. Compared to {psych}'s `polychoric`, `auto.correlate` is _36x faster_.
 
 ### More Flexible
 
