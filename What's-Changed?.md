@@ -35,9 +35,9 @@ Want to see item stability of your `hierEGA`? You can do that
 
 Want to perform a `bootEGA` with `riEGA` using `BGGM` and consensus clustering Louvain (`community.consensus`)? That's a lot... but you can do that too 
 
-The new {EGAnet} is more modular and build on each other to allow for combinations that were previously unthinkable.
+The new {EGAnet} is more modular with functions that build on each other to allow for combinations that were previously unthinkable.
 
-This new flexibility warrants a disclaimer: Just because you _can_, doesn't mean you _should!_
+This new flexibility warrants a disclaimer: Just because you _can_, doesn't mean you _should!_ Keep best practices in mind.
 
 ### More Informative
 
