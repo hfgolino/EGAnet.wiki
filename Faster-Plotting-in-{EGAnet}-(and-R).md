@@ -25,8 +25,12 @@ Here's step-by-step text instructions:
 
 Here's the same instructions in images:
 
-![image](https://github.com/hfgolino/EGAnet/assets/32655669/499e7fad-4de8-49c2-8882-28197d0cf128)
+<p align="center">
+<img width="800px" height="600px" src="https://github.com/hfgolino/EGAnet/assets/32655669/499e7fad-4de8-49c2-8882-28197d0cf128">
+</p>
 
-![image](https://github.com/hfgolino/EGAnet/assets/32655669/a58932a9-2c1c-4758-b0d6-36515f22c3c7)
+<p align="center">
+<img width="800px" height="700px" src="https://github.com/hfgolino/EGAnet/assets/32655669/a58932a9-2c1c-4758-b0d6-36515f22c3c7">
+</p>
 
 Restart RStudio and you're good to go!
