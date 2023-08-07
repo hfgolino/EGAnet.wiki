@@ -1,4 +1,4 @@
-{EGAnet} leverages the {GGally} package to plot its networks in R. Everyone likes a good plot but waiting to see the results of the plot can be a pain. Networks are complex to plot because every node is a point and every edge is a line.
+Everyone likes a beautiful plot but waiting to see the results can be a pain. Networks tend to take some time because every node is a point and every edge is a line.
 
 The base graphics backend for RStudio is pretty slow. Fortunately, there is a better, faster way and its platform-independent.
 
@@ -8,7 +8,7 @@ The {ragg} package offers fast, clean, and beautiful plots. Since {ragg} is avai
 > install.packages("ragg")
 ```
 
-If {ragg} doesn't install successfully, then you might need to set up R with some toolchains (see {EGAnet}'s [Toolchain Installation](https://github.com/hfgolino/EGAnet/wiki/Toolchain-Installation) page).
+If {ragg} doesn't install successfully, then you might need to set up R with some toolchains (see [Toolchain Installation](https://github.com/hfgolino/EGAnet/wiki/Toolchain-Installation)).
 
 Once {ragg} is installed, there's a bit more to do. You'll need to switch RStudio's graphics backend to {ragg}.
 
