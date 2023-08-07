@@ -37,7 +37,7 @@ Want to use {igraph}'s `cluster_spinglass` in `EGA`? You can do that
 
 Want to see `itemStability` of your `hierEGA`? You can do that
 
-Want to perform a `bootEGA` with `riEGA` using `BGGM` and consensus clustering Louvain (`community.consensus`)? That's a lot... but you can do that too 
+Want to perform a `bootEGA` with `EGA.fit` using `BGGM` and consensus clustering Louvain (`community.consensus`)? That's a lot... but you can do that too 
 
 Such flexibility warrants a disclaimer: Just because you _can_, doesn't mean you _should!_ Keep best practices in mind.
 
