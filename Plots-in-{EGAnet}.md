@@ -1,4 +1,4 @@
-Plotting in {EGAnet} has become much more flexible by passing on _most_ arguments to {GGally}'s `ggnet2` (some arguments might not change to keep a consistent {EGAnet} style to the plots). This Wiki walks through some of the flexibility available in the new {EGAnet} plots. This demonstration is only the start &ndash; you can use these plots as the foundation for your own creations. These examples will focus solely on `EGA` plotting but apply broadly to all `*EGA` functions and plots. 
+Plotting in {EGAnet} has become much more flexible by passing on _most_ arguments to {GGally}'s `ggnet2` (some arguments might not change to keep a consistent {EGAnet} style to the plots). This Wiki walks through some of the flexibility available in {EGAnet}'s plots. This demonstration is only the start &ndash; you can use these plots as the foundation for your own creations. These examples focus solely on `EGA` plotting but apply to all `*EGA` plots. 
 
 <p align="center">
 <b>Quick Links</b>: <a href="https://github.com/hfgolino/EGAnet/wiki/Plots-in-%7BEGAnet%7D#change-legend">Legend</a> | <a href="https://github.com/hfgolino/EGAnet/wiki/Plots-in-%7BEGAnet%7D#add-title">Title</a> | <a href="https://github.com/hfgolino/EGAnet/wiki/Plots-in-%7BEGAnet%7D#change-layout">Layout</a> | <a href="https://github.com/hfgolino/EGAnet/wiki/Plots-in-%7BEGAnet%7D#nodes">Nodes</a> | <a href="https://github.com/hfgolino/EGAnet/wiki/Plots-in-%7BEGAnet%7D#edges">Edges</a>
@@ -103,8 +103,6 @@ plot(ega.wmt, color.palette = "blue.ridge2")
 
 #### Change Colors Using HEX Codes
 
-An awesome resource for generating color palettes: [https://coolors.co/](https://coolors.co/)
-
 ```
 plot(ega.wmt, node.color = c("#F5815A", "#47BCC9"))
 ```
@@ -112,6 +110,8 @@ plot(ega.wmt, node.color = c("#F5815A", "#47BCC9"))
 <p align="center">
 <img width="500px" height="400px" src="https://github.com/hfgolino/EGAnet/assets/32655669/6c0c8db3-2cbe-476e-b80d-1b03de86e471">
 </p>
+
+An awesome resource to generate color palettes: [https://coolors.co/](https://coolors.co/)
 
 #### Change Size
 
