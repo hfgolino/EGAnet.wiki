@@ -25,7 +25,7 @@ Unit: milliseconds
      psych 2555.8532 2586.6863 2701.75927 2603.60790 2727.74910 4682.7300   500   c
 ```
 
-`auto.correlate`'s median time was on par with `PolychoricRM`. `auto.correlate` includes several checks to compute Pearson's correlations for continuous data and polyserial correlations for continuous with ordinal data similar to `cor_auto`; however, `auto.correlate` is _6x faster_. Compared to `polychoric`, `auto.correlate` is _36x faster_.
+`auto.correlate`'s median time was on par with `PolychoricRM`. `auto.correlate` includes several checks to compute Pearson's correlations for continuous data and polyserial correlations for continuous with ordinal data similar to `cor_auto`; however, `auto.correlate` is _6x faster_. Compared to `polychoric`, `auto.correlate` is _33x faster_.
 
 To put the speed difference in context: `auto.correlate` completes one full `bootEGA` and gets 100 iterations into a _second_ `bootEGA` by the time `cor_auto` completes its first 100 iterations in its _first_ `bootEGA`.
 
