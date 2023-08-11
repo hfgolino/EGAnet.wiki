@@ -18,11 +18,11 @@ Here's a comparison between {EGAnet}'s `auto.correlate`, its former implementati
 
 ```
 Unit: milliseconds
-      expr       min         lq       mean     median         uq       max neval cld
-    EGAnet   76.5726   77.48375   81.69477   78.86805   82.97670  102.9572   100 a  
- Turbofuns   79.5823   80.07610   83.55442   80.74000   84.39055   99.3576   100 a  
-    qgraph  448.5817  471.75865  522.08115  490.28795  541.93730  816.5188   100  b 
-     psych 2618.9757 2723.61740 2870.41325 2853.15195 2985.49835 3548.5550   100   c
+      expr       min        lq       mean     median         uq       max neval cld
+    EGAnet   77.2942   77.6027   79.27629   77.89425   79.47345  230.8481   500 a  
+ Turbofuns   79.4612   79.6602   80.26568   79.82360   80.04520  107.0563   500 a  
+    qgraph  450.7846  465.1347  506.64755  473.51465  597.74175  742.6971   500  b 
+     psych 2555.8532 2586.6863 2701.75927 2603.60790 2727.74910 4682.7300   500   c
 ```
 
 `auto.correlate`'s median time was on par with `PolychoricRM`. `auto.correlate` includes several checks to compute Pearson's correlations for continuous data and polyserial correlations for continuous with ordinal data similar to `cor_auto`; however, `auto.correlate` is _6x faster_. Compared to `polychoric`, `auto.correlate` is _36x faster_.
