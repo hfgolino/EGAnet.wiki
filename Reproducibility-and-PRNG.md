@@ -19,40 +19,40 @@ To show the speed, a benchmark comparison between `sample`, `sample.int` (a simp
 _N_ = 10
 ```
 Unit: microseconds
-         expr min  lq   mean median  uq  max neval cld
- xoshiro256++ 1.9 2.0 2.1250    2.0 2.1 15.1   500 a  
-       sample 4.2 4.5 4.8712    4.7 4.9 26.7   500  b 
-   sample.int 3.2 3.4 3.7070    3.6 3.9  6.9   500   c
+         expr min    lq     mean median    uq    max neval cld
+ xoshiro256++ 1.8 1.901 2.046578  1.902 2.100 17.701   500 a  
+       sample 4.2 4.401 4.802186  4.501 4.801 43.700   500  b 
+   sample.int 3.1 3.302 3.620432  3.501 3.801  7.102   500   c
 ```
 
 _N_ = 100
 ```
 Unit: microseconds
-         expr min   lq   mean median  uq  max neval cld
- xoshiro256++ 3.7 3.80 4.2048    3.9 4.1 24.0   500 a  
-       sample 8.1 8.60 9.4886    8.9 9.3 74.8   500  b 
-   sample.int 6.7 7.25 8.3378    7.5 7.8 66.9   500   c
+         expr   min    lq      mean median     uq    max neval cld
+ xoshiro256++ 2.501 2.602  3.004564 2.7010 2.9010 32.001   500 a  
+       sample 8.302 8.951 10.678220 9.3000 9.8005 42.601   500  b 
+   sample.int 7.200 7.702  8.519796 8.1005 8.4020 25.300   500   c
 ```
 
 _N_ = 1000
 ```
 Unit: microseconds
-         expr  min   lq    mean median   uq   max neval cld
- xoshiro256++ 20.8 21.2 23.0316   21.4 21.7  81.3   500 a  
-       sample 47.9 49.2 52.8424   49.8 50.7 126.1   500  b 
-   sample.int 43.4 46.0 50.3274   46.6 47.4 227.3   500   c
+         expr    min      lq      mean median     uq     max neval cld
+ xoshiro256++  8.301  8.6010  9.304808  8.801  9.101  60.201   500 a  
+       sample 47.301 49.2505 51.768590 49.800 50.401 105.800   500  b 
+   sample.int 43.801 45.6010 49.985602 46.301 47.251 185.001   500   c
 ```
 
 _N_ = 10000
 ```
 Unit: microseconds
-         expr   min    lq     mean median     uq    max neval cld
- xoshiro256++ 204.8 229.4 249.5266  233.0 242.75 5925.8   500 a  
-       sample 480.3 507.6 539.5344  517.5 529.40 5709.9   500  b 
-   sample.int 443.0 472.1 492.4976  480.4 493.15 5337.0   500   c
+         expr     min       lq     mean   median       uq       max neval cld
+ xoshiro256++  70.501  73.7015 101.6722  75.3010  98.3010  8055.401   500  a 
+       sample 468.602 495.4510 519.5600 499.0000 504.0510 10295.201   500   b
+   sample.int 439.401 460.3020 483.3456 463.9015 469.8515  8857.901   500    c
 ```
 
-Focusing on the median values, the pattern becomes clear: xoshiro256++ is 2x faster than base R's `sample` and `sample.int`.
+Focusing on the median values, the pattern becomes clear: xoshiro256++ is 2-6*x* faster than base R's `sample` and `sample.int`.
 
 ### Random Normal
 
@@ -63,40 +63,40 @@ The same conditions for the benchmark comparison with the `sample` functions was
 _N_ = 10
 ```
 Unit: nanoseconds
-         expr  min   lq   mean median   uq   max neval cld
-       EGAnet 1200 1300 1443.6   1400 1500 14100   500 a  
- RcppZiggurat  800  900 1091.8   1000 1100 15200   500  b 
-        rnorm 1000 1100 1297.2   1200 1300  8400   500   c
+         expr  min   lq     mean median   uq   max neval cld
+       EGAnet 1200 1301 1461.380 1401.0 1501 14901   500 a  
+ RcppZiggurat  700  702  958.232  801.0  901 40401   500  b 
+        rnorm 1000 1101 1236.780 1101.5 1202  6101   500   c
 ```
 
 _N_ = 100
 ```
 Unit: microseconds
-         expr min  lq   mean median  uq  max neval cld
-       EGAnet 1.6 1.8 2.0850    1.9 2.1 17.8   500 a  
- RcppZiggurat 1.1 1.4 1.6806    1.5 1.7 17.5   500  b 
-        rnorm 3.5 4.0 4.3254    4.2 4.4 19.3   500   c
+         expr   min    lq     mean median    uq    max neval cld
+       EGAnet 1.602 1.801 2.259408  1.901 2.101 25.901   500 a  
+ RcppZiggurat 1.000 1.202 1.536390  1.400 1.501 35.201   500  b 
+        rnorm 3.601 4.000 4.313174  4.201 4.401 22.801   500   c4 19.3   500   c
 ```
 
 _N_ = 1000
 ```
 Unit: microseconds
-         expr  min   lq    mean median   uq  max neval cld
-       EGAnet  6.2  6.9  7.1644    7.1  7.3 23.8   500 a  
- RcppZiggurat  4.9  5.6  6.0182    5.9  6.2 22.6   500  b 
-        rnorm 31.8 32.8 33.3108   33.1 33.5 48.1   500   c
+         expr    min     lq     mean median      uq    max neval cld
+       EGAnet  5.401  6.301  6.58418  6.502  6.8010 21.301   500 a  
+ RcppZiggurat  4.701  5.502  5.96425  5.801  6.1015 44.601   500  b 
+        rnorm 31.702 32.800 33.37257 33.101 33.5020 47.100   500   c
 ```
 
 _N_ = 10000
 ```
 Unit: microseconds
-         expr   min    lq     mean median    uq    max neval cld
-       EGAnet  57.0  59.5  63.3566   60.4  61.6  111.3   500  a 
- RcppZiggurat  44.7  47.1  56.2344   48.0  49.4 2688.2   500  a 
-        rnorm 318.0 321.1 331.9126  322.6 329.8 2739.6   500   b
+         expr     min      lq      mean   median       uq      max neval cld
+       EGAnet  51.301  53.600  59.48418  54.6005  65.7515  121.201   500 a 
+ RcppZiggurat  46.001  49.401  73.27382  51.9505  65.7010 7548.500   500  b  
+        rnorm 319.700 328.001 353.45898 339.0015 341.2010 7854.400   500   c
 ```
 
-Focusing on the median values, {EGAnet}'s implementation starts out the slowest when generating only 10 values. As _N_ increases, {EGAnet}'s Ziggurat keeps pace with {RcppZiggurat}'s implementation and outpaces `rnorm` by about 2-5*x*. The gap between {RcppZiggurat} and {EGAnet} starts to widen as _N_ becomes greater than 1000000 (median = 5.92 and 6.12 milliseconds, respectively). In practice, the speed difference between them would hardly be noticeable.
+Focusing on the median values, {EGAnet}'s implementation starts out the slowest when generating only 10 values. As _N_ increases, {EGAnet}'s Ziggurat keeps pace with {RcppZiggurat}'s implementation and outpaces `rnorm` by about 2-6*x*. The gap between {RcppZiggurat} and {EGAnet} starts to widen as _N_ becomes greater than 1000000 (median = 5.32 and 5.70 milliseconds, respectively). In practice, the speed difference between them would hardly be noticeable.
 
 ## Reproducibility
 
